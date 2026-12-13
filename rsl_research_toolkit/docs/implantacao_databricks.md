@@ -17,7 +17,7 @@ Executar o motor bibliográfico em um Databricks Workspace, mantendo o código n
 1. No Databricks Workspace, abra Workspace.
 2. Acesse Git folders.
 3. Adicione o repositório https://github.com/vkschmitz/rsl-redes-sociotecnicas-aprendizagem.
-4. Selecione a branch feature/rsl_research_toolkit-pesquisa-pt para testar esta entrega.
+4. Selecione a branch feature/rsl-research-toolkit para testar esta entrega.
 5. Abra a pasta rsl_research_toolkit.
 
 ## Etapa 2 — Preparar o ambiente

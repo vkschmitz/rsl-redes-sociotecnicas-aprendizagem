@@ -28,7 +28,7 @@ Leia integralmente:
 3. `rsl_research_toolkit/config/fontes.yaml`;
 4. `rsl_research_toolkit/config/selecao.yaml`;
 5. os arquivos YAML presentes na pasta de consultas definida em `selecao.yaml`;
-6. `rsl_research_toolkit/docs/guia_databricks_para_outras_pessoas.md);
+6. `rsl_research_toolkit/docs/guia_databricks_para_outras_pessoas.md`;
 7. este prompt e o README do RSL Research Toolkit.
 
 Mantenha toda a documentação, os comentários novos, as mensagens e os nomes dos artefatos em português sempre que possível.

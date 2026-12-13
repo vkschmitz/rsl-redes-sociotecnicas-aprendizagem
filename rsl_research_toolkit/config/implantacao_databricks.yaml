@@ -6,12 +6,12 @@ implantacao:
   modo: "pasta_completa"  # opções: pasta_completa | arquivos_selecionados
   usar_pasta_git: true
   repositorio_git: "https://github.com/vkschmitz/rsl-redes-sociotecnicas-aprendizagem"
-  branch: "main"
+  branch: "feature/rsl-research-toolkit"
 
   # Caminhos relativos à raiz do repositório.
   pasta_codigo: "rsl_research_toolkit"
   pasta_notebooks: "rsl_research_toolkit/notebooks/databricks"
-  pasta_destino_workspace: "/Workspace/Shared/RSL Research Toolkit-RSL"
+  pasta_destino_workspace: "/Workspace/Shared/RSL Research Toolkit"
 
   # pasta_completa aplica a pasta_codigo respeitando incluir/excluir.
   # arquivos_selecionados aplica somente os caminhos indicados abaixo.

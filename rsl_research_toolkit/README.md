@@ -90,8 +90,8 @@ Os parâmetros `--fontes` e `--todas-fontes-automaticas` substituem a seleção 
 ## Importar exportações de outras bases
 
 ~~~bash
-rsl_research_toolkit importar-ris --arquivo caminho/para/exportacao.ris --fonte scopus --saida dados/importados
-rsl_research_toolkit importar-csv --arquivo caminho/para/exportacao.csv --fonte scielo --saida dados/importados
+rsl-research-toolkit importar-ris --arquivo caminho/para/exportacao.ris --fonte scopus --saida dados/importados
+rsl-research-toolkit importar-csv --arquivo caminho/para/exportacao.csv --fonte scielo --saida dados/importados
 ~~~
 
 A origem declarada em `--fonte` será preservada como proveniência do registro.

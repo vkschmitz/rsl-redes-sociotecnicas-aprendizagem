@@ -81,7 +81,7 @@ O RSL Research Toolkit acrescenta um fluxo em Python, com Pandas e scikit-learn,
 - [Seleção de consultas e fontes](rsl_research_toolkit/config/selecao.yaml)
 - [Configuração de implantação Databricks](rsl_research_toolkit/config/implantacao_databricks.yaml)
 - [Guia de implantação para outras pessoas](rsl_research_toolkit/docs/guia_databricks_para_outras_pessoas.md)
-- [Guia de seleção com Genie Code](rsl_research_toolkit/docs/guia_databricks_para_outras_pessoas.md)
+- [Instruções e prompt para Genie Code](rsl_research_toolkit/docs/prompt_genie_code.md)
 - [Prompt reutilizável para Genie Code](rsl_research_toolkit/docs/prompt_genie_code.md)
 
 A primeira versão automatiza consultas nas APIs do OpenAlex e ERIC, permite consulta de metadados por DOI no Crossref e importa arquivos RIS/CSV exportados de outras bases. Não realiza raspagem de páginas, não contorna autenticação e não baixa textos protegidos.

@@ -99,7 +99,7 @@ implantacao:
 Se utilizar o Databricks CLI para importar uma pasta de notebooks, confira a versão instalada e o destino antes de aplicar. Exemplo de importação de diretório:
 
 ~~~bash
-databricks workspace import-dir ./rsl_research_toolkit/notebooks/databricks /Workspace/Shared/RSL Research Toolkit-RSL/notebooks
+databricks workspace import-dir ./rsl_research_toolkit/notebooks/databricks /Workspace/Shared/RSL Research Toolkit/notebooks
 ~~~
 
 Use a opção de sobrescrita somente quando desejar substituir objetos que já existem no destino. Para sincronizar o repositório completo, incluindo histórico, YAML e documentação, prefira Git Folders.
