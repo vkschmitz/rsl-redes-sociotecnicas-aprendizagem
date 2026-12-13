@@ -75,22 +75,16 @@ A pergunta é provisória e deverá ser validada com a orientação acadêmica a
 O Megazord acrescenta um fluxo em Python, com Pandas e scikit-learn, para executar buscas em fontes com API disponível, importar exportações bibliográficas, preservar os resultados brutos, normalizar metadados, identificar possíveis duplicidades e preparar arquivos para triagem humana.
 
 - [Documentação do Megazord](megazord/README.md)
-- [Protocolo de automação](megazord/config/protocolo.yaml)
-- [Consultas em português e inglês](megazord/config/consultas.yaml)
-- [Fontes e situação dos conectores](megazord/config/fontes.yaml)
+- [Protocolo metodológico da automação](megazord/config/protocolo.yaml)
+- [Consultas por eixo temático](megazord/config/consultas/)
+- [Fontes e conectores disponíveis](megazord/config/fontes.yaml)
+- [Seleção de consultas e fontes](megazord/config/selecao.yaml)
 - [Configuração de implantação Databricks](megazord/config/implantacao_databricks.yaml)
-- [Guia Databricks para outras pessoas](megazord/docs/guia_databricks_para_outras_pessoas.md)
-- [Prompt para Genie Code](megazord/docs/prompt_genie_code.md)
+- [Guia de implantação para outras pessoas](megazord/docs/guia_databricks_para_outras_pessoas.md)
+- [Guia de seleção com Genie Code](megazord/docs/guia_databricks_genie_code.md)
+- [Prompt reutilizável para Genie Code](megazord/docs/prompt_genie_code.md)
 
 A primeira versão automatiza consultas nas APIs do OpenAlex e ERIC, permite consulta de metadados por DOI no Crossref e importa arquivos RIS/CSV exportados de outras bases. Não realiza raspagem de páginas, não contorna autenticação e não baixa textos protegidos.
-
-## Seleção de consultas e fontes no Databricks
-
-A configuração `megazord/config/selecao.yaml` permite executar todos os arquivos YAML de uma pasta, apenas arquivos escolhidos ou um arquivo único. Também permite selecionar as fontes bibliográficas com conector direto habilitado. Os sinalizadores podem ser alterados manualmente ou solicitados ao Genie Code.
-
-- [Guia de uso no Databricks e Genie Code](megazord/docs/guia_databricks_genie_code.md)
-- [Arquivo de seleção de pastas, consultas e fontes](megazord/config/selecao.yaml)
-- [Consultas organizadas por eixo temático](megazord/config/consultas/)
 
 ## Como começar
 
