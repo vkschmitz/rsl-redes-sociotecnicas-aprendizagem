@@ -12,15 +12,15 @@ Estas instruções orientam o Genie Code quando trabalhar neste repositório e n
 
 ## Arquivos de configuração e suas responsabilidades
 
-1. `megazord/config/implantacao_databricks.yaml`: controla a pasta/código aplicado ao Workspace, os sinalizadores operacionais e as fontes bibliográficas selecionadas.
+1. `megazord/config/implantacao_databricks.yaml`: controla a pasta/código aplicado ao Workspace e os sinalizadores operacionais.
 2. `megazord/config/fontes.yaml`: descreve conectores disponíveis, estado habilitado, endpoints e limitações.
-3. `megazord/config/selecao.yaml`: controla quais arquivos de consulta serão executados, inclusive todos os YAML de uma pasta ou apenas arquivos selecionados.
+3. `megazord/config/selecao.yaml`: controla quais arquivos de consulta serão executados e quais fontes/repositórios acadêmicos serão pesquisados.
 4. `megazord/config/consultas/`: contém grupos de consultas separados por eixo temático.
 
 Não confundir:
 - `implantacao.modo`: seleciona quais arquivos de código/documentação serão disponibilizados no Workspace.
 - `execucao.consultas.modo`: seleciona quais arquivos de consulta bibliográfica serão executados.
-- `buscas.fontes_selecionadas`: escolhe quais fontes acadêmicas serão consultadas.
+- `execucao.fontes.fontes_selecionadas`: escolhe quais fontes acadêmicas serão consultadas.
 
 ## Antes de aplicar código no Databricks
 
@@ -48,8 +48,8 @@ Não confundir:
 
 ## Seleção de fontes
 
-- A seleção de execução é definida por `buscas.fontes_selecionadas` em `megazord/config/implantacao_databricks.yaml`.
-- `buscas.usar_todas_as_fontes_automaticas_habilitadas = true` significa usar todos os conectores diretos que estejam habilitados e implementados.
+- A seleção de execução é definida por `execucao.fontes.fontes_selecionadas` em `megazord/config/selecao.yaml`.
+- `execucao.fontes.usar_todas_as_fontes_automaticas_habilitadas = true` significa usar todos os conectores diretos que estejam habilitados e implementados.
 - A disponibilidade técnica é verificada em `megazord/config/fontes.yaml`.
 - Nesta versão, a busca por API está implementada somente para OpenAlex e ERIC.
 - Crossref serve para enriquecimento pontual por DOI, não como busca principal.
