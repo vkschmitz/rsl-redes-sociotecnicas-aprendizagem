@@ -4,7 +4,7 @@ Use este prompt depois de adicionar o repositório ao Databricks Workspace como 
 
 Antes de enviar, confira:
 - `megazord/config/implantacao_databricks.yaml`: quais arquivos do pacote serão aplicados/sincronizados no Workspace;
-- `megazord/config/selecao.yaml`: quais arquivos de consultas e quais fontes bibliográficas serão usados;
+- `megazord/config/selecao.yaml`: quais arquivos de consultas e quais fontes/repositórios acadêmicos serão usados;
 - `megazord/config/fontes.yaml`: quais conectores estão tecnicamente habilitados.
 
 ---
