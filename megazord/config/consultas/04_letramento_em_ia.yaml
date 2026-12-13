@@ -1,0 +1,15 @@
+consultas:
+  - id: "Q4_IA_EN"
+    eixo: "Letramento em IA e aprendizagem profissional"
+    idioma: "en"
+    expressao_logica: '("AI literacy" OR "artificial intelligence literacy" OR "algorithmic literacy") AND ("professional learning" OR "workplace learning" OR "organizational learning")'
+    termos_openalex: '"AI literacy" "professional learning"'
+    termos_eric: '"AI literacy" AND "professional learning"'
+    ativa: true
+  - id: "Q4_IA_PT"
+    eixo: "Letramento em IA e aprendizagem profissional"
+    idioma: "pt"
+    expressao_logica: '("letramento em inteligência artificial" OR "literacia em inteligência artificial" OR "letramento em IA" OR "alfabetização em IA") AND ("aprendizagem profissional" OR "formação profissional" OR "aprendizagem organizacional")'
+    termos_openalex: '"letramento em inteligência artificial" "aprendizagem profissional"'
+    termos_eric: '"letramento em inteligência artificial" AND "aprendizagem profissional"'
+    ativa: true
