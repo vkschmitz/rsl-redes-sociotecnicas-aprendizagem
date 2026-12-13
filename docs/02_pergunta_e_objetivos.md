@@ -6,7 +6,7 @@ Como a literatura científica descreve a constituição, a mediação e a estabi
 
 ## Perguntas secundárias
 
-1. Quais conceitos de aprendizagem são mobilizados em estudos sobre contextos corporativos e de trabalho?
+1. Quais conceitos de aprendizagem são mobilizados em estudos sobre contextos corporativos?
 2. Quais atores humanos e não humanos são identificados e como suas relações são descritas?
 3. Como plataformas, sistemas, dados, algoritmos e artefatos participam da mediação da aprendizagem?
 4. De que modo a TAR é utilizada explicitamente ou pode dialogar com estudos sociotécnicos e sociomateriais?
