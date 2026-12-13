@@ -1,0 +1,26 @@
+protocolo:
+  id: "RSL-TAR-APRENDIZAGEM"
+  versao: "0.1.0"
+  titulo: "Redes sociotécnicas de aprendizagem em ambientes corporativos"
+  idioma_documentacao: "pt-BR"
+  idiomas_busca:
+    - "pt"
+    - "en"
+  pergunta: >-
+    Como a literatura científica descreve a constituição, a mediação e a
+    estabilização de redes sociotécnicas de aprendizagem em ambientes
+    corporativos, considerando as relações entre atores humanos,
+    tecnologias digitais, dados e práticas organizacionais?
+  eixo_teorico_central: "Teoria Ator-Rede"
+  lente_complementar: "Semiótica"
+  desenho_proposto: "Revisão de escopo ou revisão sistemática; decisão a validar antes da busca definitiva"
+  diretriz_de_relato:
+    - "PRISMA-ScR, caso confirmada a revisão de escopo"
+    - "PRISMA 2020, caso confirmada a revisão sistemática"
+    - "PRISMA-S para documentação das estratégias de busca"
+  status: "rascunho para busca-piloto"
+  data_criacao: "2026-12-13"
+  observacoes:
+    - "Não limitar a recuperação apenas a estudos que mencionem explicitamente a TAR."
+    - "Não tratar Data Literacy e AI Literacy como requisitos simultâneos para inclusão."
+    - "Não executar a busca principal antes da validação do protocolo."
