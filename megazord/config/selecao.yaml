@@ -1,0 +1,26 @@
+# Selecione os grupos de consultas e as fontes que serão usados na execução.
+# Este arquivo pode ser alterado manualmente ou atualizado pelo Genie Code.
+
+execucao:
+  consultas:
+    # Opções: todas_da_pasta | arquivos_selecionados | arquivo_unico
+    modo: "todas_da_pasta"
+    pasta: "config/consultas"
+    incluir_subpastas: false
+    # Usado somente quando modo = arquivos_selecionados.
+    arquivos_selecionados: []
+    # Usado somente quando modo = arquivo_unico.
+    arquivo_unico: "config/consultas.yaml"
+
+  fontes:
+    # Opções: todas_habilitadas | selecionadas
+    modo: "selecionadas"
+    # Nesta versão, busca direta por API está homologada apenas para estas fontes.
+    selecionadas:
+      - "openalex"
+      - "eric"
+
+  limite_por_consulta_fonte: 50
+
+# Fontes que ainda não possuem conector direto homologado podem entrar por RIS/CSV.
+# Consulte config/fontes.yaml e docs/guia_databricks_genie_code.md.
