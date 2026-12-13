@@ -40,9 +40,9 @@ Execute os comandos a partir da pasta `megazord`.
 
 | Arquivo | Responsabilidade |
 |---|---|
-| `config/implantacao_databricks.yaml` | Quais arquivos do pacote serão aplicados ao Workspace e quais fontes acadêmicas serão pesquisadas |
+| `config/implantacao_databricks.yaml` | Quais arquivos do pacote serão aplicados/sincronizados no Workspace |
 | `config/fontes.yaml` | Quais conectores estão disponíveis e habilitados |
-| `config/selecao.yaml` | Quais arquivos de consultas serão lidos: todos de uma pasta, arquivos escolhidos ou um único arquivo |
+| `config/selecao.yaml` | Quais arquivos de consultas e quais fontes acadêmicas serão utilizados na busca |
 | `config/consultas/` | Arquivos YAML com os grupos temáticos de consulta |
 
 Não confunda a aplicação/sincronização do código com a seleção das consultas ou das fontes bibliográficas.
