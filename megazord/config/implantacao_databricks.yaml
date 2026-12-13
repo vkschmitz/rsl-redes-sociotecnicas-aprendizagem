@@ -1,6 +1,6 @@
-# Configuração reutilizável de implantação no Databricks.
-# Este arquivo é lido como instrução pelo guia e pelo Genie Code.
-# A configuração NÃO executa ações sozinha.
+# Configuração reutilizável de implantação do código no Databricks.
+# Este arquivo controla quais arquivos do pacote serão sincronizados/aplicados.
+# A configuração NÃO executa buscas nem notebooks automaticamente.
 
 implantacao:
   modo: "pasta_completa"  # opções: pasta_completa | arquivos_selecionados
@@ -8,13 +8,13 @@ implantacao:
   repositorio_git: "https://github.com/vkschmitz/rsl-redes-sociotecnicas-aprendizagem"
   branch: "main"
 
-  # Pasta raiz do pacote a aplicar. Caminhos relativos ao repositório.
+  # Caminhos relativos à raiz do repositório.
   pasta_codigo: "megazord"
   pasta_notebooks: "megazord/notebooks/databricks"
   pasta_destino_workspace: "/Workspace/Shared/Megazord-RSL"
 
-  # Se modo=pasta_completa, aplicar o conteúdo de pasta_codigo respeitando
-  # as exclusões. Se modo=arquivos_selecionados, usar somente incluir.
+  # pasta_completa aplica a pasta_codigo respeitando incluir/excluir.
+  # arquivos_selecionados aplica somente os caminhos indicados abaixo.
   aplicar_toda_a_pasta: true
   incluir:
     - "config/**"
@@ -39,38 +39,12 @@ implantacao:
     - "*.ris"
     - "*.bib"
 
-  # Segurança operacional: importar/aplicar código não significa executá-lo.
+  # Aplicar/sincronizar código não significa executá-lo.
   executar_notebooks_apos_aplicar: false
   criar_job_automaticamente: false
   executar_buscas_apos_implantar: false
   criar_catalogo_ou_esquema: false
 
-buscas:
-  usar_todas_as_fontes_automaticas_habilitadas: false
-  fontes_selecionadas:
-    - "openalex"
-    - "eric"
-
-  # Fontes sem conector automático homologado nesta versão.
-  fontes_por_importacao_manual:
-    - "scopus"
-    - "web_of_science"
-    - "scielo"
-    - "bdtd"
-    - "rcaap"
-    - "catalogo_capes"
-
-  limite_por_consulta_e_fonte: 20
-  idiomas:
-    - "pt"
-    - "en"
-  consultas_ativas: []
-
-# Para usar todas as fontes automáticas habilitadas:
-# 1. altere usar_todas_as_fontes_automaticas_habilitadas para true; OU
-# 2. mantenha false e edite fontes_selecionadas.
-#
-# Para aplicar arquivos específicos:
-# 1. altere modo para arquivos_selecionados;
-# 2. altere aplicar_toda_a_pasta para false;
-# 3. preencha arquivos_selecionados com caminhos relativos a megazord/.
+# A seleção de consultas e bases para busca fica somente em:
+# megazord/config/selecao.yaml
+# Não duplique fontes ou consultas neste arquivo.
