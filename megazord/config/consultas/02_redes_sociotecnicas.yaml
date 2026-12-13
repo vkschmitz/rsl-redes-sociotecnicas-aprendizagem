@@ -1,0 +1,15 @@
+consultas:
+  - id: "Q2_SOCIOTECNICA_EN"
+    eixo: "Redes sociotécnicas e aprendizagem organizacional"
+    idioma: "en"
+    expressao_logica: '("sociotechnical networks" OR "sociotechnical systems" OR sociomateriality) AND ("organizational learning" OR "corporate learning" OR "workplace learning")'
+    termos_openalex: '"sociotechnical networks" "organizational learning"'
+    termos_eric: '"sociotechnical systems" AND "organizational learning"'
+    ativa: true
+  - id: "Q2_SOCIOTECNICA_PT"
+    eixo: "Redes sociotécnicas e aprendizagem organizacional"
+    idioma: "pt"
+    expressao_logica: '("redes sociotécnicas" OR "sistemas sociotécnicos" OR sociomaterialidade) AND ("aprendizagem organizacional" OR "educação corporativa" OR "aprendizagem corporativa")'
+    termos_openalex: '"redes sociotécnicas" "aprendizagem organizacional"'
+    termos_eric: '"redes sociotécnicas" AND "aprendizagem organizacional"'
+    ativa: true
