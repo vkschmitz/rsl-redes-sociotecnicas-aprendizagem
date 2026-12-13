@@ -33,14 +33,12 @@ from megazord.execucao import carregar_consultas, selecionar_fontes, executar_bu
 
 CAMINHO_SELECAO = str(PASTA_MEGazord / "config" / "selecao.yaml")
 CAMINHO_FONTES = str(PASTA_MEGazord / "config" / "fontes.yaml")
-CAMINHO_IMPLANTACAO = str(PASTA_MEGazord / "config" / "implantacao_databricks.yaml")
 
 # Mostra o plano efetivo antes da coleta.
 consultas, arquivos_lidos = carregar_consultas(caminho_selecao=CAMINHO_SELECAO)
 fontes_ativas = selecionar_fontes(
     caminho_fontes=CAMINHO_FONTES,
     caminho_selecao=CAMINHO_SELECAO,
-    caminho_implantacao=CAMINHO_IMPLANTACAO,
 )
 
 print("Arquivos de consultas:")
