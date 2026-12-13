@@ -1,100 +1,108 @@
-# Prompt para Genie Code — aplicar o Megazord no Databricks
+# Prompt para Genie Code — aplicar e executar o Megazord no Databricks
 
-Use este prompt depois de adicionar o repositório ao Databricks Workspace como Git Folder ou depois de disponibilizar a pasta de código no Workspace.
+Use depois de conectar o repositório ao Databricks Workspace como Git Folder. Ajuste os dois arquivos de configuração antes de enviar o pedido:
 
-Antes de enviar, ajuste o caminho de origem, o modo de aplicação e a seleção de fontes no arquivo `megazord/config/implantacao_databricks.yaml`.
-
----
+- `megazord/config/implantacao_databricks.yaml`: pasta/código a sincronizar ou aplicar;
+- `megazord/config/selecao.yaml`: arquivos de consulta e fontes bibliográficas a utilizar.
 
 ## Prompt reutilizável
 
-Atue como engenheiro de dados e engenheiro de software responsável por implantar este projeto no Databricks.
+Atue como engenheiro de dados e responsável técnico pela implantação do Megazord no Databricks.
 
 Leia integralmente, antes de fazer qualquer alteração:
 
 1. `AGENTS.md`;
 2. `megazord/config/implantacao_databricks.yaml`;
-3. `megazord/config/fontes.yaml`;
-4. `megazord/config/consultas.yaml`;
-5. `megazord/docs/guia_databricks_para_outras_pessoas.md).
+3. `megazord/config/selecao.yaml`;
+4. `megazord/config/fontes.yaml`;
+5. os arquivos YAML selecionados em `megazord/config/consultas/`;
+6. `megazord/docs/guia_databricks_para_outras_pessoas.md`;
+7. `megazord/docs/guia_databricks_genie_code.md`.
 
-### 1. Respeitar a seleção de pasta
+### 1. Aplicar o código no Workspace
 
-Leia os valores de `implantacao.modo`, `implantacao.aplicar_toda_a_pasta`, `implantacao.pasta_codigo`, `implantacao.incluir`, `implantacao.excluir` e `implantacao.arquivos_selecionados`.
+Leia os campos de implantação em `implantacao_databricks.yaml`.
 
-- Se `modo = pasta_completa` e `aplicar_toda_a_pasta = true`, inspecione todos os arquivos da pasta `pasta_codigo`, respeitando integralmente as exclusões e incluindo documentação, configurações, código e notebooks indicados.
-- Se `modo = arquivos_selecionados`, aplique exclusivamente os arquivos de `arquivos_selecionados`.
-- Não copie arquivos de dados, PDFs, exportações bibliográficas, segredos, ambientes virtuais ou caches.
-- Não substitua arquivos existentes sem comparar o conteúdo e explicar o impacto.
-- Preserve os nomes e a organização das pastas.
+- Se `modo = pasta_completa` e `aplicar_toda_a_pasta = true`, sincronize/aplique o conteúdo incluído da pasta `pasta_codigo`, respeitando as exclusões.
+- Se `modo = arquivos_selecionados`, aplique exclusivamente os caminhos listados em `arquivos_selecionados`.
+- Preserve a estrutura de diretórios.
+- Não copie PDFs, exportações bibliográficas, dados brutos, credenciais, arquivos de ambiente ou caches.
+- Não sobrescreva arquivos existentes sem comparar o conteúdo e reportar a mudança.
+- A sincronização não significa executar notebooks.
 
-### 2. Preparar o ambiente
+### 2. Configurar consultas
 
-- Identifique o caminho efetivo da pasta no Workspace.
-- Verifique versão de Python e disponibilidade de Pandas, scikit-learn, Requests e PyYAML.
-- Instale somente dependências necessárias e compatíveis com o compute atual.
+Leia `execucao.consultas` em `selecao.yaml`.
+
+- `todas_da_pasta`: liste todos os arquivos YAML da pasta indicada e inclua todos na execução; respeite `incluir_subpastas`.
+- `arquivos_selecionados`: carregue somente os arquivos listados.
+- `arquivo_unico`: carregue apenas o arquivo indicado.
+- Valide a existência dos arquivos e a unicidade dos IDs.
+- Não altere as strings de busca ou critérios acadêmicos sem apresentar a proposta e obter autorização.
+
+### 3. Configurar fontes bibliográficas
+
+Leia `execucao.fontes` em `selecao.yaml` e confira `fontes.yaml`.
+
+- `selecionadas`: use somente as fontes listadas e habilitadas.
+- `todas_habilitadas`: utilize todos os conectores diretos habilitados e implementados.
+- Nesta versão, a busca direta por API está implementada para OpenAlex e ERIC.
+- Crossref é enriquecimento pontual por DOI, não uma fonte de busca principal.
+- Scopus, Web of Science, SciELO, BDTD, RCAAP e Catálogo CAPES devem entrar por importação RIS/CSV até que conectores diretos sejam homologados.
+- Não afirmar que uma fonte foi consultada quando apenas estiver selecionada ou habilitada.
+
+### 4. Preparar o ambiente
+
+- Verifique a versão do Python e a disponibilidade de Pandas, scikit-learn, Requests e PyYAML.
+- Instale somente dependências necessárias e compatíveis com o compute.
 - Não altere configurações globais do cluster.
 - Não grave tokens, chaves ou credenciais em arquivos, notebooks ou saídas.
+- Confira a pasta de destino e as permissões antes de aplicar arquivos.
 
-### 3. Selecionar as fontes bibliográficas
+### 5. Sinalizadores de segurança
 
-Leia `buscas.fontes_selecionadas` e `buscas.usar_todas_as_fontes_automaticas_habilitadas` em `implantacao_databricks.yaml`, além do campo `habilitada` em `fontes.yaml`.
-
-- Se `usar_todas_as_fontes_automaticas_habilitadas = true`, utilize todos os conectores automáticos habilitados e implementados.
-- Caso contrário, utilize somente as fontes explicitamente listadas em `fontes_selecionadas`, desde que habilitadas.
-- Nesta versão, os conectores de busca automática são OpenAlex e ERIC.
-- Crossref é somente enriquecimento pontual por DOI.
-- Scopus, Web of Science, SciELO, BDTD, RCAAP e Catálogo CAPES devem ser tratados como fontes de importação RIS/CSV até que um conector direto seja homologado.
-- Nunca declare que uma fonte foi consultada se ela apenas estiver configurada.
-
-### 4. Aplicar e validar os códigos
-
-- Inspecione os notebooks na pasta configurada.
-- Crie ou atualize os notebooks no caminho de destino especificado, preservando os códigos-fonte originais.
-- Primeiro execute somente o notebook de validação de configuração.
-- Verifique imports, caminhos relativos e leitura dos arquivos YAML.
-- Faça testes unitários sem chamadas externas sempre que possível.
-- Informe quais arquivos foram aplicados e quais ficaram pendentes.
-
-### 5. Respeitar os sinalizadores de execução
-
-- Se `executar_notebooks_apos_aplicar = false`, não execute notebooks além das validações explicitamente solicitadas.
-- Se `executar_buscas_apos_implantar = false`, não execute buscas bibliográficas.
+- Se `executar_notebooks_apos_aplicar = false`, não execute notebooks durante a implantação.
 - Se `criar_job_automaticamente = false`, não crie Jobs ou agendamentos.
+- Se `executar_buscas_apos_implantar = false`, não inicie buscas após sincronizar o código.
 - Se `criar_catalogo_ou_esquema = false`, não crie catálogos, esquemas, volumes ou tabelas.
 - Não crie recursos persistentes sem identificar catálogo, esquema, volume e permissões aprovados.
 
-### 6. Relatório final
+### 6. Validação e relatório
 
-Ao terminar, informe:
+Primeiro, execute somente a validação estrutural. Antes de qualquer busca, apresente:
 
-1. caminho de origem e caminho de destino;
-2. modo utilizado: pasta completa ou arquivos selecionados;
-3. arquivos aplicados, ignorados e pendentes;
-4. bibliotecas instaladas e versões;
-5. fontes selecionadas e quais têm conector automático;
-6. validações executadas e respectivos resultados;
-7. limitações e erros;
-8. ações que não foram executadas por estarem desabilitadas no YAML.
+1. caminho/branch de origem e destino no Workspace;
+2. modo de implantação: pasta completa ou arquivos selecionados;
+3. arquivos que serão aplicados;
+4. pasta de consultas e todos os arquivos YAML que serão lidos;
+5. fontes bibliográficas escolhidas e quais possuem conector direto;
+6. limite por consulta/fonte;
+7. dependências e permissões necessárias.
 
-Não invente resultados, não execute buscas definitivas e não tome decisões de inclusão ou exclusão acadêmica.
+Aguarde autorização explícita antes de executar o piloto. Após autorização, execute somente o piloto e apresente totais por consulta/fonte, erros, limitações e os arquivos de evidência gerados.
+
+Não invente resultados, não execute a busca definitiva sem autorização e não tome decisões finais de inclusão ou exclusão acadêmica.
 
 ---
 
-## Exemplos de pedidos curtos após configurar o YAML
+## Pedidos rápidos
 
-**Aplicar pasta completa:**
+**Aplicar pasta completa sem executar buscas**
 
-> Leia as instruções do projeto e aplique todos os códigos da pasta indicada em implantacao_databricks.yaml. Preserve a estrutura e não execute buscas ainda. Valide imports e configuração e reporte o que foi aplicado.
+> Leia as instruções do projeto e aplique todo o conteúdo incluído da pasta megazord no caminho definido em implantacao_databricks.yaml. Respeite as exclusões. Não execute notebooks, não crie Jobs e não inicie buscas. Valide a estrutura e reporte os arquivos aplicados.
 
-**Aplicar somente notebooks selecionados:**
+**Aplicar alguns notebooks**
 
-> Leia a configuração e aplique somente os arquivos listados em arquivos_selecionados. Não altere outros notebooks ou pastas.
+> Leia implantacao_databricks.yaml e aplique somente os arquivos listados em arquivos_selecionados. Preserve os demais arquivos e não execute os notebooks.
 
-**Executar busca-piloto em fontes escolhidas:**
+**Executar todos os YAMLs de uma pasta**
 
-> Confira as fontes habilitadas e selecionadas no YAML. Execute apenas uma busca-piloto, com o limite configurado, nas fontes automáticas selecionadas. Preserve respostas brutas, diário e erros. Não faça triagem automática.
+> Leia selecao.yaml. Configure o modo todas_da_pasta para config/consultas, sem subpastas, e utilize somente OpenAlex e ERIC. Liste os arquivos e fontes efetivos. Apresente o plano e aguarde autorização antes de iniciar a busca-piloto.
 
-**Alterar fontes:**
+**Executar arquivos e fontes específicas**
 
-> Leia fontes.yaml e implantacao_databricks.yaml. Altere a seleção para executar somente OpenAlex, mantendo ERIC desativada para esta execução. Não altere as estratégias de busca nem inicie a coleta antes de reportar a configuração final.
+> Leia selecao.yaml. Execute somente 01_tar_e_aprendizagem.yaml e 04_letramento_em_ia.yaml, utilizando apenas ERIC, com limite piloto de 20 registros por consulta. Não altere as strings de busca.
+
+**Adicionar uma nova fonte**
+
+> Avalie se a fonte indicada possui API oficial adequada, autorização de acesso, sintaxe de busca, paginação e metadados suficientes. Não implemente raspagem nem anuncie integração automática antes de validar todos esses pontos. Se não houver conector homologado, mantenha a importação RIS/CSV.
