@@ -38,7 +38,7 @@ pip install -e ".[dev]"
 ## Validar a configuração
 
 ~~~bash
-megazord validar --consultas config/consultas.yaml --fontes config/fontes.yaml
+megazord validar --selecao config/selecao.yaml
 ~~~
 
 ## Listar as fontes disponíveis
@@ -76,6 +76,21 @@ megazord buscar --todas-fontes-automaticas --limite 20
 ~~~
 
 Também é possível selecionar as fontes editando manualmente o campo `habilitada` no arquivo `config/fontes.yaml`. Quando o parâmetro `--fontes` não é informado, o Megazord utiliza todas as fontes automáticas habilitadas no YAML.
+
+## Seleção de pasta, arquivos e fontes
+
+A seleção padrão está em `config/selecao.yaml`. Use `todas_da_pasta` para ler todos os YAML da pasta definida, `arquivos_selecionados` para ler somente os arquivos indicados ou `arquivo_unico` para usar um único arquivo.
+
+A lista de fontes em `selecionadas` define quais conectores de busca direta serão chamados. Nesta versão, apenas `openalex` e `eric` estão habilitados para consulta direta. Outras bases devem ser importadas por RIS/CSV até a homologação dos conectores.
+
+O modo de seleção também pode ser sobrescrito por parâmetros:
+
+~~~bash
+megazord buscar --selecao config/selecao.yaml --pasta-consultas config/consultas --todos-consultas-da-pasta --fontes openalex,eric --limite 20
+megazord buscar --selecao config/selecao.yaml --pasta-consultas config/consultas --arquivos-consulta 01_tar_e_aprendizagem.yaml,04_letramento_em_ia.yaml --fontes eric --limite 20
+~~~
+
+Veja o [guia Databricks e Genie Code](docs/guia_databricks_genie_code.md) para instruções detalhadas.
 
 ## Importar exportações de outras bases
 
