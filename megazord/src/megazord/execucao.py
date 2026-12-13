@@ -212,8 +212,16 @@ def executar_buscas(
 ) -> dict[str, Any]:
     """Executa consultas e fontes escolhidas, registrando também falhas parciais."""
     cfg_execucao = _carregar_selecao(caminho_selecao)
+    cfg_buscas = {}
+    if caminho_implantacao and Path(caminho_implantacao).is_file():
+        cfg_buscas = carregar_yaml(caminho_implantacao).get("buscas", {})
     if limite is None:
-        limite = int(cfg_execucao.get("limite_por_consulta_fonte", 100))
+        limite = int(
+            cfg_buscas.get(
+                "limite_por_consulta_e_fonte",
+                cfg_execucao.get("limite_por_consulta_fonte", 100),
+            )
+        )
     if limite <= 0:
         raise ValueError("O limite por consulta e fonte deve ser maior que zero.")
 
