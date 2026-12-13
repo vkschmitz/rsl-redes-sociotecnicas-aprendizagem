@@ -292,11 +292,11 @@ Exemplos de pedidos:
 
 **Executar todos os grupos de consulta de uma pasta**
 
-> Configure selecao.yaml para executar todos os arquivos YAML da pasta config/consultas, sem incluir subpastas. Utilize as fontes selecionadas em implantacao_databricks.yaml. Antes de executar a busca-piloto, liste os arquivos, consultas e fontes e aguarde minha autorização.
+> Configure selecao.yaml para executar todos os arquivos YAML da pasta config/consultas, sem incluir subpastas. Utilize as fontes selecionadas em selecao.yaml, na seção execucao.fontes. Antes de executar a busca-piloto, liste os arquivos, consultas e fontes e aguarde minha autorização.
 
 **Escolher apenas alguns grupos de consulta e uma fonte**
 
-> Configure selecao.yaml para executar somente 01_tar_e_aprendizagem.yaml e 04_letramento_em_ia.yaml. Em implantacao_databricks.yaml, selecione somente ERIC. Valide os arquivos e mostre o plano, sem iniciar buscas.
+> Configure selecao.yaml para executar somente 01_tar_e_aprendizagem.yaml e 04_letramento_em_ia.yaml. Em selecao.yaml, selecione somente ERIC em execucao.fontes.fontes_selecionadas. Valide os arquivos e mostre o plano, sem iniciar buscas.
 
 **Criar um novo grupo de consulta**
 
@@ -318,10 +318,10 @@ O arquivo `config/implantacao_databricks.yaml` possui sinalizadores para control
 | `implantacao.criar_job_automaticamente` | Cria fluxo agendado | false |
 | `implantacao.executar_buscas_apos_implantar` | Dispara buscas após a implantação | false |
 | `implantacao.criar_catalogo_ou_esquema` | Cria recursos do Unity Catalog | false |
-| `execucao.fontes.fontes_selecionadas` | Fontes automáticas escolhidas | OpenAlex e ERIC |
+
 | `buscas.limite_por_consulta_e_fonte` | Limite da execução-piloto | 20 |
 
-Os sinalizadores são instruções de configuração para a pessoa operadora ou para o Genie Code; não são uma autorização técnica automática nem substituem permissões do Workspace.
+A seleção das fontes bibliográficas e das consultas fica em `config/selecao.yaml`, na seção `execucao`. Os sinalizadores de implantação são instruções para a pessoa operadora ou para o Genie Code; não são uma autorização técnica automática nem substituem permissões do Workspace.
 
 Nunca coloque credenciais no Git. Use Databricks Secrets ou o mecanismo corporativo aprovado. Não grave PDFs protegidos, tokens ou arquivos pessoais no repositório.
 
