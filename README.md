@@ -37,14 +37,14 @@ A pergunta é provisória e deverá ser validada com a orientação acadêmica a
 
 | Caminho | Conteúdo |
 |---|---|
-| docs/ | Protocolo, pergunta, critérios, buscas, triagem, extração e cronograma |
-| dados/brutos/ | Exportações originais das bases, preservadas sem edição |
-| dados/processados/ | Arquivos normalizados, deduplicados e preparados para análise |
-| dados/modelos/ | Modelos vazios de planilhas e formulários |
-| src/ | Rotinas de processamento e auditoria existentes |
-| testes/ | Testes automatizados |
-| registros/ | Diário de decisões e histórico de execução |
-| megazord/ | Motor automatizado de busca, processamento e integração com Databricks |
+| `docs/` | Protocolo, pergunta, critérios, buscas, triagem, extração e cronograma |
+| `dados/brutos/` | Exportações originais das bases, preservadas sem edição |
+| `dados/processados/` | Arquivos normalizados, deduplicados e preparados para análise |
+| `dados/modelos/` | Modelos vazios de planilhas e formulários |
+| `src/` | Rotinas de processamento e auditoria existentes |
+| `testes/` | Testes automatizados |
+| `registros/` | Diário de decisões e histórico de execução |
+| `megazord/` | Motor automatizado de busca, processamento e integração com Databricks |
 
 ## Fluxo de trabalho
 
@@ -78,7 +78,9 @@ O Megazord acrescenta um fluxo em Python, com Pandas e scikit-learn, para execut
 - [Protocolo de automação](megazord/config/protocolo.yaml)
 - [Consultas em português e inglês](megazord/config/consultas.yaml)
 - [Fontes e situação dos conectores](megazord/config/fontes.yaml)
-- [Implantação no Databricks](megazord/docs/implantacao_databricks.md)
+- [Configuração de implantação Databricks](megazord/config/implantacao_databricks.yaml)
+- [Guia Databricks para outras pessoas](megazord/docs/guia_databricks_para_outras_pessoas.md)
+- [Prompt para Genie Code](megazord/docs/prompt_genie_code.md)
 
 A primeira versão automatiza consultas nas APIs do OpenAlex e ERIC, permite consulta de metadados por DOI no Crossref e importa arquivos RIS/CSV exportados de outras bases. Não realiza raspagem de páginas, não contorna autenticação e não baixa textos protegidos.
 
