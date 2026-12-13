@@ -3,8 +3,8 @@
 Use este prompt depois de adicionar o repositório ao Databricks Workspace como Git Folder ou depois de disponibilizar a pasta de código no Workspace.
 
 Antes de enviar, confira:
-- `megazord/config/implantacao_databricks.yaml`: quais arquivos do pacote serão aplicados e quais fontes serão pesquisadas;
-- `megazord/config/selecao.yaml`: quais arquivos de consultas serão executados;
+- `megazord/config/implantacao_databricks.yaml`: quais arquivos do pacote serão aplicados/sincronizados no Workspace;
+- `megazord/config/selecao.yaml`: quais arquivos de consultas e quais fontes bibliográficas serão usados;
 - `megazord/config/fontes.yaml`: quais conectores estão tecnicamente habilitados.
 
 ---
@@ -76,10 +76,10 @@ Leia `execucao.consultas` em `megazord/config/selecao.yaml`.
 
 ### 4. Selecionar as fontes/repositórios acadêmicos
 
-Leia `buscas` em `megazord/config/implantacao_databricks.yaml` e o estado dos conectores em `megazord/config/fontes.yaml`.
+Leia `execucao.fontes` em `megazord/config/selecao.yaml` e o estado dos conectores em `megazord/config/fontes.yaml`.
 
 - Se `usar_todas_as_fontes_automaticas_habilitadas = true`, utilize todos os conectores automáticos habilitados e implementados.
-- Caso contrário, utilize somente os nomes informados em `fontes_selecionadas`, desde que estejam habilitados.
+- Caso contrário, utilize somente os nomes informados em `execucao.fontes.fontes_selecionadas`, desde que estejam habilitados.
 - Nesta versão, os conectores de busca direta são OpenAlex e ERIC.
 - Crossref é utilizado para enriquecimento pontual por DOI, não como uma base de busca principal.
 - Scopus, Web of Science, SciELO, BDTD, RCAAP e Catálogo CAPES devem ser tratados como fontes de importação RIS/CSV, até que conectores diretos sejam homologados.
@@ -102,7 +102,7 @@ Se eu informar fontes por mensagem, confira se possuem conector direto homologad
 Execute primeiro apenas a validação da configuração:
 
 ```bash
-megazord validar --selecao config/selecao.yaml --implantacao-config config/implantacao_databricks.yaml
+megazord validar --selecao config/selecao.yaml
 ```
 
 Apresente antes da busca:
@@ -186,4 +186,4 @@ Não invente resultados, metadados ou contagens. Não execute busca definitiva n
 
 **Pesquisar em todas as fontes automáticas habilitadas**
 
-> Altere usar_todas_as_fontes_automaticas_habilitadas para true. Liste os conectores diretos que estão habilitados. Não inclua fontes que só aceitam importação RIS/CSV e não inicie a busca antes de mostrar o plano.
+> Em `selecao.yaml`, altere `execucao.fontes.usar_todas_as_fontes_automaticas_habilitadas` para true. Liste os conectores diretos que estão habilitados. Não inclua fontes que só aceitam importação RIS/CSV e não inicie a busca antes de mostrar o plano.
