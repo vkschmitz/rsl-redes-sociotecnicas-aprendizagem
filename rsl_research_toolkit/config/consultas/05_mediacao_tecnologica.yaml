@@ -1,0 +1,15 @@
+consultas:
+  - id: "Q5_MEDIACAO_EN"
+    eixo: "Mediação tecnológica e aprendizagem organizacional"
+    idioma: "en"
+    expressao_logica: '("technological mediation" OR "algorithmic mediation" OR "digital platforms" OR datafication) AND ("organizational learning" OR "workplace learning" OR "corporate learning")'
+    termos_openalex: '"technological mediation" "organizational learning"'
+    termos_eric: '"technological mediation" AND "organizational learning"'
+    ativa: true
+  - id: "Q5_MEDIACAO_PT"
+    eixo: "Mediação tecnológica e aprendizagem organizacional"
+    idioma: "pt"
+    expressao_logica: '("mediação tecnológica" OR "mediação algorítmica" OR "plataformas digitais" OR dataficação) AND ("aprendizagem organizacional" OR "aprendizagem no trabalho" OR "educação corporativa")'
+    termos_openalex: '"mediação tecnológica" "aprendizagem organizacional"'
+    termos_eric: '"mediação tecnológica" AND "aprendizagem organizacional"'
+    ativa: true

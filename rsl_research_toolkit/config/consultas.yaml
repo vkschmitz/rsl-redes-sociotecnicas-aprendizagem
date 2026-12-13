@@ -1,0 +1,71 @@
+consultas:
+  - id: "Q1_TAR_APRENDIZAGEM_EN"
+    eixo: "TAR e aprendizagem no trabalho"
+    idioma: "en"
+    expressao_logica: '("Actor-Network Theory" OR "Actor Network Theory" OR "sociotechnical networks" OR sociomateriality) AND ("workplace learning" OR "work-based learning" OR "organizational learning")'
+    termos_openalex: '"Actor-Network Theory" "workplace learning"'
+    termos_eric: '"Actor-Network Theory" AND "workplace learning"'
+    ativa: true
+  - id: "Q2_SOCIOTECNICA_EN"
+    eixo: "Redes sociotécnicas e aprendizagem organizacional"
+    idioma: "en"
+    expressao_logica: '("sociotechnical networks" OR "sociotechnical systems" OR sociomateriality) AND ("organizational learning" OR "corporate learning" OR "workplace learning")'
+    termos_openalex: '"sociotechnical networks" "organizational learning"'
+    termos_eric: '"sociotechnical systems" AND "organizational learning"'
+    ativa: true
+  - id: "Q3_DADOS_EN"
+    eixo: "Letramento de dados e aprendizagem no trabalho"
+    idioma: "en"
+    expressao_logica: '("data literacy" OR "data competence" OR "data fluency") AND ("workplace learning" OR "organizational learning" OR "professional development")'
+    termos_openalex: '"data literacy" "workplace learning"'
+    termos_eric: '"data literacy" AND "workplace learning"'
+    ativa: true
+  - id: "Q4_IA_EN"
+    eixo: "Letramento em IA e aprendizagem profissional"
+    idioma: "en"
+    expressao_logica: '("AI literacy" OR "artificial intelligence literacy" OR "algorithmic literacy") AND ("professional learning" OR "workplace learning" OR "organizational learning")'
+    termos_openalex: '"AI literacy" "professional learning"'
+    termos_eric: '"AI literacy" AND "professional learning"'
+    ativa: true
+  - id: "Q5_MEDIACAO_EN"
+    eixo: "Mediação tecnológica e aprendizagem organizacional"
+    idioma: "en"
+    expressao_logica: '("technological mediation" OR "algorithmic mediation" OR "digital platforms" OR datafication) AND ("organizational learning" OR "workplace learning" OR "corporate learning")'
+    termos_openalex: '"technological mediation" "organizational learning"'
+    termos_eric: '"technological mediation" AND "organizational learning"'
+    ativa: true
+  - id: "Q1_TAR_APRENDIZAGEM_PT"
+    eixo: "TAR e aprendizagem no trabalho"
+    idioma: "pt"
+    expressao_logica: '("Teoria Ator-Rede" OR "teoria do ator-rede" OR "redes sociotécnicas" OR sociomaterialidade) AND ("aprendizagem no trabalho" OR "aprendizagem organizacional" OR "educação corporativa")'
+    termos_openalex: '"Teoria Ator-Rede" "aprendizagem organizacional"'
+    termos_eric: '"Teoria Ator-Rede" AND "aprendizagem organizacional"'
+    ativa: true
+  - id: "Q2_SOCIOTECNICA_PT"
+    eixo: "Redes sociotécnicas e aprendizagem organizacional"
+    idioma: "pt"
+    expressao_logica: '("redes sociotécnicas" OR "sistemas sociotécnicos" OR sociomaterialidade) AND ("aprendizagem organizacional" OR "educação corporativa" OR "aprendizagem corporativa")'
+    termos_openalex: '"redes sociotécnicas" "aprendizagem organizacional"'
+    termos_eric: '"redes sociotécnicas" AND "aprendizagem organizacional"'
+    ativa: true
+  - id: "Q3_DADOS_PT"
+    eixo: "Letramento de dados e aprendizagem"
+    idioma: "pt"
+    expressao_logica: '("letramento de dados" OR "literacia de dados" OR "alfabetização em dados" OR "competência em dados") AND ("aprendizagem no trabalho" OR "aprendizagem organizacional" OR "desenvolvimento profissional")'
+    termos_openalex: '"letramento de dados" "aprendizagem organizacional"'
+    termos_eric: '"letramento de dados" AND "aprendizagem organizacional"'
+    ativa: true
+  - id: "Q4_IA_PT"
+    eixo: "Letramento em IA e aprendizagem profissional"
+    idioma: "pt"
+    expressao_logica: '("letramento em inteligência artificial" OR "literacia em inteligência artificial" OR "letramento em IA" OR "alfabetização em IA") AND ("aprendizagem profissional" OR "formação profissional" OR "aprendizagem organizacional")'
+    termos_openalex: '"letramento em inteligência artificial" "aprendizagem profissional"'
+    termos_eric: '"letramento em inteligência artificial" AND "aprendizagem profissional"'
+    ativa: true
+  - id: "Q5_MEDIACAO_PT"
+    eixo: "Mediação tecnológica e aprendizagem organizacional"
+    idioma: "pt"
+    expressao_logica: '("mediação tecnológica" OR "mediação algorítmica" OR "plataformas digitais" OR dataficação) AND ("aprendizagem organizacional" OR "aprendizagem no trabalho" OR "educação corporativa")'
+    termos_openalex: '"mediação tecnológica" "aprendizagem organizacional"'
+    termos_eric: '"mediação tecnológica" AND "aprendizagem organizacional"'
+    ativa: true
