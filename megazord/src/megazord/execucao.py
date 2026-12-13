@@ -107,38 +107,30 @@ def selecionar_fontes(
     caminho_selecao: str | None = "config/selecao.yaml",
     fontes_sobrescritas: list[str] | None = None,
     todas_habilitadas: bool = False,
-    caminho_implantacao: str | None = "config/implantacao_databricks.yaml",
 ) -> list[str]:
-    """Retorna apenas fontes com conector de busca direta implementado.
-
-    A configuração de implantação é a fonte de verdade para a seleção manual
-    das bases. O arquivo de seleção de consultas é usado apenas como fallback
-    para projetos que ainda não possuem implantação_databricks.yaml.
-    """
+    """Retorna somente fontes habilitadas e com conector de busca direta implementado."""
     configuracoes = carregar_yaml(caminho_fontes).get("fontes", {})
-    cfg_buscas: dict[str, Any] = {}
-    if caminho_implantacao and Path(caminho_implantacao).is_file():
-        cfg_buscas = carregar_yaml(caminho_implantacao).get("buscas", {})
-
     cfg_execucao = _carregar_selecao(caminho_selecao)
-    cfg_fontes_fallback = cfg_execucao.get("fontes", {})
+    cfg_fontes = cfg_execucao.get("fontes", {})
+
+    usar_todas = (
+        todas_habilitadas
+        or cfg_fontes.get("usar_todas_as_fontes_automaticas_habilitadas", False)
+        or cfg_fontes.get("modo") == "todas_habilitadas"
+    )
 
     if fontes_sobrescritas is not None:
         solicitadas = fontes_sobrescritas
-    elif todas_habilitadas or cfg_buscas.get("usar_todas_as_fontes_automaticas_habilitadas", False):
-        solicitadas = [
-            nome for nome, cfg in configuracoes.items()
-            if isinstance(cfg, dict) and cfg.get("habilitada", False) and nome in CONECTORES_API
-        ]
-    elif cfg_buscas.get("fontes_selecionadas") is not None:
-        solicitadas = cfg_buscas.get("fontes_selecionadas", [])
-    elif cfg_fontes_fallback.get("modo") == "todas_habilitadas":
+    elif usar_todas:
         solicitadas = [
             nome for nome, cfg in configuracoes.items()
             if isinstance(cfg, dict) and cfg.get("habilitada", False) and nome in CONECTORES_API
         ]
     else:
-        solicitadas = cfg_fontes_fallback.get("selecionadas", ["openalex", "eric"])
+        solicitadas = cfg_fontes.get(
+            "fontes_selecionadas",
+            cfg_fontes.get("selecionadas", ["openalex", "eric"]),
+        )
 
     fontes_invalidas = sorted(set(solicitadas) - set(CONECTORES_API))
     if fontes_invalidas:
@@ -156,7 +148,6 @@ def selecionar_fontes(
         fontes_finais.append(nome)
     return fontes_finais
 
-
 def validar_configuracoes(
     caminho_consultas: str | None = None,
     caminho_fontes: str = "config/fontes.yaml",
@@ -167,7 +158,6 @@ def validar_configuracoes(
     incluir_subpastas: bool | None = None,
     fontes_selecionadas: list[str] | None = None,
     todas_fontes_habilitadas: bool = False,
-    caminho_implantacao: str | None = "config/implantacao_databricks.yaml",
 ) -> list[str]:
     problemas: list[str] = []
     try:
@@ -186,7 +176,7 @@ def validar_configuracoes(
     try:
         fontes = selecionar_fontes(
             caminho_fontes, caminho_selecao, fontes_selecionadas,
-            todas_fontes_habilitadas, caminho_implantacao
+            todas_fontes_habilitadas
         )
         if not fontes:
             problemas.append("Nenhuma fonte de busca direta foi selecionada.")
@@ -208,20 +198,11 @@ def executar_buscas(
     incluir_subpastas: bool | None = None,
     fontes_selecionadas: list[str] | None = None,
     todas_fontes_habilitadas: bool = False,
-    caminho_implantacao: str | None = "config/implantacao_databricks.yaml",
 ) -> dict[str, Any]:
     """Executa consultas e fontes escolhidas, registrando também falhas parciais."""
     cfg_execucao = _carregar_selecao(caminho_selecao)
-    cfg_buscas = {}
-    if caminho_implantacao and Path(caminho_implantacao).is_file():
-        cfg_buscas = carregar_yaml(caminho_implantacao).get("buscas", {})
     if limite is None:
-        limite = int(
-            cfg_buscas.get(
-                "limite_por_consulta_e_fonte",
-                cfg_execucao.get("limite_por_consulta_fonte", 100),
-            )
-        )
+        limite = int(cfg_execucao.get("limite_por_consulta_fonte", 100))
     if limite <= 0:
         raise ValueError("O limite por consulta e fonte deve ser maior que zero.")
 
@@ -231,7 +212,7 @@ def executar_buscas(
     )
     fontes = selecionar_fontes(
         caminho_fontes, caminho_selecao, fontes_selecionadas,
-        todas_fontes_habilitadas, caminho_implantacao
+        todas_fontes_habilitadas
     )
 
     registros: list[dict[str, Any]] = []
