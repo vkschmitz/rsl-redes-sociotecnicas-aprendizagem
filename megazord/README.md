@@ -9,15 +9,15 @@ O Megazord é o motor de apoio à revisão bibliográfica do repositório. Foi c
 - Importação de arquivos RIS e CSV exportados de outras bases.
 - Organização das consultas em arquivos YAML por tema.
 - Seleção de todos os arquivos de uma pasta, somente arquivos escolhidos ou um arquivo único.
-- Seleção de fontes bibliográficas por YAML ou parâmetro de execução.
-- Normalização de metadados, deduplicação candidata e exportação RIS/CSV.
+- Seleção de fontes bibliográficas por configuração ou parâmetro de execução.
+- Normalização de metadados, identificação de duplicidades candidatas e exportação RIS/CSV.
 - Notebooks e guias reutilizáveis para Databricks e Genie Code.
 
 ## Fontes e limites de automação
 
 A busca direta por API está implementada nesta versão para OpenAlex e ERIC.
 
-O Crossref é usado para enriquecimento pontual por DOI, não como substituto de uma base de busca multidisciplinar.
+O Crossref é usado para enriquecimento pontual por DOI, não como substituto de uma base bibliográfica multidisciplinar.
 
 Scopus, Web of Science, SciELO, BDTD, RCAAP e Catálogo CAPES ainda não possuem conectores de busca direta homologados. Seus resultados devem ser exportados das interfaces oficiais em RIS/CSV e importados no Megazord. A automação direta só será ativada depois de validar endpoint, sintaxe, paginação, cobertura, credenciais e termos de uso.
 
@@ -34,46 +34,57 @@ source .venv/bin/activate
 pip install -e ".[dev]"
 ~~~
 
-## Arquivos de configuração
+Execute os comandos a partir da pasta `megazord`.
 
-| Arquivo | Finalidade |
+## Três configurações, três responsabilidades
+
+| Arquivo | Responsabilidade |
 |---|---|
-| `config/protocolo.yaml` | Pergunta, desenho metodológico e idioma |
-| `config/consultas/` | Arquivos YAML organizados por eixo temático |
-| `config/consultas.yaml` | Arquivo único agregado, mantido para compatibilidade |
-| `config/fontes.yaml` | Conectores disponíveis e habilitação |
-| `config/selecao.yaml` | Modo de seleção das consultas, pasta, arquivos, fontes e limite |
-| `config/implantacao_databricks.yaml` | Escopo de aplicação/sincronização de código no Databricks |
+| `config/implantacao_databricks.yaml` | Quais arquivos do pacote serão aplicados ao Workspace e quais fontes acadêmicas serão pesquisadas |
+| `config/fontes.yaml` | Quais conectores estão disponíveis e habilitados |
+| `config/selecao.yaml` | Quais arquivos de consultas serão lidos: todos de uma pasta, arquivos escolhidos ou um único arquivo |
+| `config/consultas/` | Arquivos YAML com os grupos temáticos de consulta |
 
-**Importante:** `implantacao_databricks.yaml` controla a pasta de código aplicada no Workspace. `selecao.yaml` controla a pasta de consultas e as fontes bibliográficas usadas na busca. São duas configurações diferentes.
+Não confunda a aplicação/sincronização do código com a seleção das consultas ou das fontes bibliográficas.
 
-## Validar a seleção
+## Validar a configuração
 
 ~~~bash
-megazord validar --selecao config/selecao.yaml --fontes-config config/fontes.yaml
+megazord validar --selecao config/selecao.yaml --implantacao-config config/implantacao_databricks.yaml
 ~~~
 
 ## Executar todos os arquivos de uma pasta
 
 ~~~bash
-megazord buscar --selecao config/selecao.yaml --pasta-consultas config/consultas --todos-consultas-da-pasta --fontes openalex,eric --limite 20
+megazord buscar --selecao config/selecao.yaml --implantacao-config config/implantacao_databricks.yaml --pasta-consultas config/consultas --todos-consultas-da-pasta --fontes openalex,eric --limite 20
 ~~~
 
 ## Executar arquivos específicos
 
 ~~~bash
-megazord buscar --selecao config/selecao.yaml --pasta-consultas config/consultas --arquivos-consulta 01_tar_e_aprendizagem.yaml,04_letramento_em_ia.yaml --fontes eric --limite 20
+megazord buscar --selecao config/selecao.yaml --implantacao-config config/implantacao_databricks.yaml --pasta-consultas config/consultas --arquivos-consulta 01_tar_e_aprendizagem.yaml,04_letramento_em_ia.yaml --fontes eric --limite 20
 ~~~
 
-## Utilizar todas as fontes automáticas habilitadas
+## Selecionar fontes bibliográficas
+
+A seleção por padrão fica em `config/implantacao_databricks.yaml`:
+
+~~~yaml
+buscas:
+  usar_todas_as_fontes_automaticas_habilitadas: false
+  fontes_selecionadas:
+    - "openalex"
+    - "eric"
+  limite_por_consulta_e_fonte: 20
+~~~
+
+Para utilizar todas as fontes com conector automático habilitadas em `config/fontes.yaml`, altere `usar_todas_as_fontes_automaticas_habilitadas` para `true`, ou execute:
 
 ~~~bash
-megazord buscar --todas-fontes-habilitadas --limite 20
+megazord buscar --todas-fontes-automaticas --limite 20
 ~~~
 
-Se `--limite` não for informado, o Megazord utiliza `limite_por_consulta_fonte` definido em `config/selecao.yaml`. O limite é aplicado por combinação de consulta e fonte.
-
-Também é possível alterar manualmente `config/selecao.yaml` e `config/fontes.yaml`. Os parâmetros de linha de comando sobrescrevem a seleção do YAML somente naquela execução e devem ser registrados no diário.
+Os parâmetros `--fontes` e `--todas-fontes-automaticas` substituem a seleção do arquivo de implantação somente naquela execução.
 
 ## Importar exportações de outras bases
 
@@ -82,15 +93,16 @@ megazord importar-ris --arquivo caminho/para/exportacao.ris --fonte scopus --sai
 megazord importar-csv --arquivo caminho/para/exportacao.csv --fonte scielo --saida dados/importados
 ~~~
 
-A origem declarada no parâmetro `--fonte` será preservada como proveniência do registro.
+A origem declarada em `--fonte` será preservada como proveniência do registro.
 
 ## Aplicar no Databricks
 
 Comece por estes documentos:
 
-- [Guia de implantação para outras pessoas](docs/guia_databricks_para_outras_pessoas.md)
-- [Guia rápido de seleção de consultas e fontes com Genie Code](docs/guia_databricks_genie_code.md)
+- [Guia de uso do Megazord no Databricks](docs/guia_databricks_para_outras_pessoas.md)
 - [Prompt reutilizável para Genie Code](docs/prompt_genie_code.md)
+- [Configuração de aplicação, fontes e segurança](config/implantacao_databricks.yaml)
+- [Configuração de seleção das consultas](config/selecao.yaml)
 
 O arquivo `AGENTS.md` na raiz contém instruções permanentes para que o Genie Code leia as configurações e respeite o escopo definido.
 
@@ -98,13 +110,13 @@ O arquivo `AGENTS.md` na raiz contém instruções permanentes para que o Genie 
 
 Cada execução gera uma pasta identificada por data e hora, contendo:
 
-- resultados_brutos.jsonl;
-- registros_normalizados.csv;
-- candidatos_duplicidade.csv;
-- referencias.ris;
-- diario_de_busca.csv;
-- erros.csv;
-- resumo_execucao.json.
+- resultados brutos em JSONL;
+- registros normalizados em CSV;
+- candidatos a duplicidade em CSV;
+- referências RIS;
+- diário de busca;
+- erros por fonte e consulta;
+- resumo da execução.
 
 Os registros originais não são apagados quando se identificam duplicidades. A similaridade textual gera candidatos para conferência humana, não decisões automáticas de exclusão.
 
@@ -115,6 +127,8 @@ Na pasta `megazord`:
 ~~~bash
 pytest
 ~~~
+
+O fluxo de integração contínua executa testes automatizados em pull requests e em alterações na branch principal.
 
 ## Integridade da pesquisa
 
