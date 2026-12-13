@@ -2,49 +2,68 @@
 # MAGIC %md
 # MAGIC # Megazord — 01. Validar configuração
 # MAGIC
-# MAGIC Valida o protocolo, todos os arquivos de consulta selecionados e as fontes.
-# MAGIC Não executa buscas nem cria tabelas.
+# MAGIC Valida os arquivos de consulta, os conectores habilitados e a seleção de fontes.
+# MAGIC Não executa buscas, não cria tabelas e não altera recursos do Workspace.
 
 # COMMAND ----------
 
 from pathlib import Path
 import sys
 
-# Ajuste para o caminho real do Git Folder, caso Path.cwd() não aponte para a pasta megazord.
-PASTA_MEGAZORD = Path.cwd()
-PASTA_PACOTE = PASTA_MEGAZORD / "src"
-if str(PASTA_PACOTE) not in sys.path:
-    sys.path.insert(0, str(PASTA_PACOTE))
+# Ajuste este caminho caso o notebook esteja fora da pasta Git Folder do Megazord.
+RAIZ = Path.cwd()
+for candidato in [RAIZ, *RAIZ.parents]:
+    if (candidato / "config" / "selecao.yaml").exists():
+        RAIZ = candidato
+        break
+else:
+    raise FileNotFoundError(
+        "Não localizei config/selecao.yaml. Ajuste RAIZ para a pasta megazord do Git Folder."
+    )
 
-from megazord.execucao import carregar_consultas, selecionar_fontes, validar_configuracoes
+PACOTE = RAIZ / "src"
+if str(PACOTE) not in sys.path:
+    sys.path.insert(0, str(PACOTE))
 
-CAMINHO_SELECAO = PASTA_MEGAZORD / "config" / "selecao.yaml"
-CAMINHO_FONTES = PASTA_MEGAZORD / "config" / "fontes.yaml"
-CAMINHO_PROTOCOLO = PASTA_MEGAZORD / "config" / "protocolo.yaml"
+from megazord.execucao import (
+    carregar_consultas,
+    selecionar_fontes,
+    validar_configuracoes,
+)
 
-for caminho in (CAMINHO_SELECAO, CAMINHO_FONTES, CAMINHO_PROTOCOLO):
-    if not caminho.exists():
-        raise FileNotFoundError(f"Arquivo não encontrado: {caminho}")
+ARQUIVO_SELECAO = str(RAIZ / "config" / "selecao.yaml")
+ARQUIVO_FONTES = str(RAIZ / "config" / "fontes.yaml")
+ARQUIVO_IMPLANTACAO = str(RAIZ / "config" / "implantacao_databricks.yaml")
+
+# COMMAND ----------
+
+consultas, arquivos_consulta = carregar_consultas(
+    caminho_selecao=ARQUIVO_SELECAO
+)
+
+fontes_selecionadas = selecionar_fontes(
+    caminho_fontes=ARQUIVO_FONTES,
+    caminho_selecao=ARQUIVO_SELECAO,
+    caminho_implantacao=ARQUIVO_IMPLANTACAO,
+)
 
 problemas = validar_configuracoes(
-    caminho_fontes=str(CAMINHO_FONTES),
-    caminho_selecao=str(CAMINHO_SELECAO),
+    caminho_fontes=ARQUIVO_FONTES,
+    caminho_selecao=ARQUIVO_SELECAO,
+    caminho_implantacao=ARQUIVO_IMPLANTACAO,
 )
+
+print("ARQUIVOS DE CONSULTA:")
+for arquivo in arquivos_consulta:
+    print(f" - {arquivo}")
+
+print(f"Consultas configuradas: {len(consultas)}")
+print(f"Fontes de busca direta selecionadas: {', '.join(fontes_selecionadas)}")
+
 if problemas:
-    raise ValueError("\n".join(problemas))
+    print("PROBLEMAS DE CONFIGURAÇÃO:")
+    for problema in problemas:
+        print(f" - {problema}")
+    raise ValueError("Corrija os problemas antes de executar a busca-piloto.")
 
-consultas, arquivos_lidos = carregar_consultas(
-    caminho_selecao=str(CAMINHO_SELECAO)
-)
-fontes = selecionar_fontes(
-    caminho_fontes=str(CAMINHO_FONTES),
-    caminho_selecao=str(CAMINHO_SELECAO),
-)
-
-print(f"Arquivos de consulta lidos: {len(arquivos_lidos)}")
-for arquivo in arquivos_lidos:
-    print(f"- {arquivo}")
-print(f"Consultas carregadas: {len(consultas)}")
-print(f"Consultas ativas: {sum(bool(c.get('ativa', True)) for c in consultas)}")
-print(f"Fontes de busca direta selecionadas: {', '.join(fontes)}")
-print("Validação concluída. Nenhuma busca foi executada.")
+print("Configuração validada. Nenhuma busca foi executada.")
