@@ -1,6 +1,7 @@
-# A seleção de consultas é independente da seleção dos arquivos de código
-# aplicados ao Workspace. A implantação do código é configurada em
+# A seleção de consultas e de fontes bibliográficas é definida neste arquivo.
+# A configuração de aplicação/sincronização do código no Workspace fica em
 # config/implantacao_databricks.yaml.
+
 execucao:
   consultas:
     # Opções: todas_da_pasta | arquivos_selecionados | arquivo_unico
@@ -9,4 +10,13 @@ execucao:
     incluir_subpastas: false
     arquivos_selecionados: []
     arquivo_unico: "config/consultas.yaml"
+
+  fontes:
+    # Use true para pesquisar em todos os conectores diretos habilitados.
+    usar_todas_as_fontes_automaticas_habilitadas: false
+    # Se o sinalizador acima for false, somente as fontes abaixo serão usadas.
+    fontes_selecionadas:
+      - "openalex"
+      - "eric"
+
   limite_por_consulta_fonte: 20
