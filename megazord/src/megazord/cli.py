@@ -27,22 +27,24 @@ def criar_parser():
     validar.add_argument("--consultas", default=None, help="Arquivo único de consultas, quando aplicável.")
     validar.add_argument("--fontes-config", default="config/fontes.yaml")
     validar.add_argument("--selecao", default="config/selecao.yaml")
+    validar.add_argument("--implantacao-config", default="config/implantacao_databricks.yaml")
     validar.add_argument("--pasta-consultas", default=None)
     validar.add_argument("--todos-consultas-da-pasta", action="store_true")
     validar.add_argument("--arquivos-consulta", default=None, help="Lista separada por vírgulas.")
     validar.add_argument("--fontes", default=None, help="Fontes de busca direta, separadas por vírgulas.")
-    validar.add_argument("--todas-fontes-habilitadas", action="store_true")
+    validar.add_argument("--todas-fontes-habilitadas", "--todas-fontes-automaticas", action="store_true")
     validar.add_argument("--incluir-subpastas", action="store_true", default=None)
 
     buscar = sub.add_parser("buscar", help="Executa buscas nas fontes selecionadas.")
     buscar.add_argument("--consultas", default=None, help="Arquivo único de consultas, quando aplicável.")
     buscar.add_argument("--fontes-config", default="config/fontes.yaml")
     buscar.add_argument("--selecao", default="config/selecao.yaml")
+    buscar.add_argument("--implantacao-config", default="config/implantacao_databricks.yaml")
     buscar.add_argument("--pasta-consultas", default=None)
     buscar.add_argument("--todos-consultas-da-pasta", action="store_true")
     buscar.add_argument("--arquivos-consulta", default=None, help="Lista separada por vírgulas.")
     buscar.add_argument("--fontes", default=None, help="Fontes de busca direta, separadas por vírgulas.")
-    buscar.add_argument("--todas-fontes-habilitadas", action="store_true")
+    buscar.add_argument("--todas-fontes-habilitadas", "--todas-fontes-automaticas", action="store_true")
     buscar.add_argument("--incluir-subpastas", action="store_true", default=None)
     buscar.add_argument("--saida", default="dados/execucoes")
     buscar.add_argument("--limite", type=int, default=None, help="Substitui o limite definido em selecao.yaml.")
@@ -68,6 +70,7 @@ def _parametros_selecao(args):
         "caminho_consultas": args.consultas,
         "caminho_fontes": args.fontes_config,
         "caminho_selecao": args.selecao,
+        "caminho_implantacao": args.implantacao_config,
         "pasta_consultas": args.pasta_consultas,
         "modo_consultas": modo,
         "arquivos_consulta": arquivos,
@@ -93,6 +96,7 @@ def main():
             incluir_subpastas=opcoes["incluir_subpastas"],
             fontes_selecionadas=opcoes["fontes_selecionadas"],
             todas_fontes_habilitadas=opcoes["todas_fontes_habilitadas"],
+            caminho_implantacao=opcoes["caminho_implantacao"],
         )
         if problemas:
             print("\n".join(f"- {item}" for item in problemas))
@@ -117,6 +121,7 @@ def main():
             incluir_subpastas=opcoes["incluir_subpastas"],
             fontes_selecionadas=opcoes["fontes_selecionadas"],
             todas_fontes_habilitadas=opcoes["todas_fontes_habilitadas"],
+            caminho_implantacao=opcoes["caminho_implantacao"],
         )
         print(json.dumps(resumo, ensure_ascii=False, indent=2, default=str))
         return
