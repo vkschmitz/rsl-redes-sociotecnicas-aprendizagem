@@ -33,7 +33,6 @@ from megazord.execucao import (
 
 ARQUIVO_SELECAO = str(RAIZ / "config" / "selecao.yaml")
 ARQUIVO_FONTES = str(RAIZ / "config" / "fontes.yaml")
-ARQUIVO_IMPLANTACAO = str(RAIZ / "config" / "implantacao_databricks.yaml")
 
 # COMMAND ----------
 
@@ -44,13 +43,11 @@ consultas, arquivos_consulta = carregar_consultas(
 fontes_selecionadas = selecionar_fontes(
     caminho_fontes=ARQUIVO_FONTES,
     caminho_selecao=ARQUIVO_SELECAO,
-    caminho_implantacao=ARQUIVO_IMPLANTACAO,
 )
 
 problemas = validar_configuracoes(
     caminho_fontes=ARQUIVO_FONTES,
     caminho_selecao=ARQUIVO_SELECAO,
-    caminho_implantacao=ARQUIVO_IMPLANTACAO,
 )
 
 print("ARQUIVOS DE CONSULTA:")
