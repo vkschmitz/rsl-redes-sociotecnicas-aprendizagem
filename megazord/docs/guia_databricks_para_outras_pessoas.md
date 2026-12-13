@@ -1,63 +1,69 @@
-# Guia de uso do Megazord no Databricks
+# Guia de implantação do Megazord no Databricks
 
-Este guia permite que outra pessoa pesquisadora ou equipe utilize o Megazord no próprio Databricks Workspace, selecione quais fontes bibliográficas serão consultadas e escolha se deseja sincronizar a pasta inteira ou somente arquivos específicos.
+Este guia foi preparado para que outras pessoas pesquisadoras e equipes possam instalar o Megazord em seus próprios workspaces, aplicar o pacote inteiro ou somente uma pasta/arquivos escolhidos e executar buscas bibliográficas por meio das fontes habilitadas.
 
-O procedimento foi desenhado para ser reutilizado em outros projetos. Cada pessoa deve configurar seu próprio repositório, branch, pasta de destino, fontes, consultas e permissões.
+O projeto mantém a documentação em português. Os descritores acadêmicos podem permanecer em inglês quando forem os termos utilizados pela literatura.
 
-## 1. O que o projeto faz
+## 1. Dois controles diferentes
 
-O Megazord organiza a descoberta bibliográfica e o tratamento dos registros:
+O projeto separa a implantação do código da configuração da pesquisa:
 
-1. executa consultas em fontes com conector automático disponível;
-2. importa exportações RIS/CSV de outras bases;
-3. preserva os registros brutos;
-4. normaliza metadados com Pandas;
-5. identifica duplicidades exatas por DOI e possíveis duplicidades por similaridade textual com scikit-learn;
-6. exporta resultados e diário de execução;
-7. prepara a persistência no Databricks/Delta Lake.
+| Arquivo | O que controla |
+|---|---|
+| `config/implantacao_databricks.yaml` | Quais pastas/arquivos do pacote serão sincronizados ou aplicados no Databricks Workspace |
+| `config/selecao.yaml` | Quais arquivos de consulta serão lidos, se serão todos os YAML de uma pasta ou apenas alguns, e quais fontes bibliográficas serão utilizadas |
+| `config/fontes.yaml` | Quais conectores existem e estão habilitados |
+| `config/consultas/` | Consultas agrupadas por eixo temático |
 
-O Megazord não substitui o protocolo metodológico, a leitura dos textos completos nem a decisão humana de elegibilidade.
+**Não misture os dois níveis:** aplicar todo o código de uma pasta não significa executar todas as consultas da revisão.
 
-## 2. Dois modos de aplicar o código
+## 2. Aplicar/sincronizar o projeto no Databricks
 
-A configuração está em `config/implantacao_databricks.yaml`.
+### Opção recomendada — Git Folder
 
-### Modo A — Aplicar/sincronizar a pasta completa
+Use Git Folders quando quiser manter todo o projeto conectado ao GitHub, incluindo código, notebooks, configurações e documentação.
 
-Use quando quiser disponibilizar todos os componentes do pacote no Databricks.
+1. Configure suas credenciais Git no Databricks Workspace.
+2. Abra **Workspace** e navegue até a pasta onde deseja manter o projeto.
+3. Selecione **Create > Git folder**.
+4. Informe a URL do repositório:
+   `https://github.com/vkschmitz/rsl-redes-sociotecnicas-aprendizagem`.
+5. Escolha o nome da pasta no Workspace.
+6. Selecione a branch que contém a implementação aprovada.
+7. Conclua a clonagem e confirme que o repositório está disponível.
+8. Abra `megazord/notebooks/databricks`.
 
-Edite:
+Para sincronizar somente uma parte de um repositório grande, avalie o modo de checkout esparso de Git Folders. Para este projeto, a pasta de código principal é `megazord`.
+
+### Opção alternativa — importar diretório pelo Databricks CLI
+
+Quando o código já estiver disponível em uma máquina local com o Databricks CLI configurado, é possível importar recursivamente a pasta de notebooks:
+
+~~~bash
+databricks workspace import-dir ./megazord/notebooks/databricks /Workspace/Shared/Megazord-RSL/notebooks --overwrite
+~~~
+
+O comando importa o diretório de origem recursivamente. As extensões dos notebooks são removidas no Workspace. Utilize `--overwrite` somente quando desejar substituir objetos existentes no destino.
+
+Para sincronizar o pacote completo — incluindo arquivos YAML, código-fonte, documentação e histórico Git — prefira Git Folders. O comando `workspace import-dir` é mais adequado a diretórios de arquivos/notebooks preparados para importação.
+
+## 3. Escolher se será aplicada a pasta completa ou arquivos selecionados
+
+Edite `config/implantacao_databricks.yaml`.
+
+### Aplicar o pacote completo
 
 ~~~yaml
 implantacao:
   modo: "pasta_completa"
   usar_pasta_git: true
-  repositorio_git: "https://github.com/SEU-USUARIO/SEU-REPOSITORIO"
-  branch: "main"
   pasta_codigo: "megazord"
   aplicar_toda_a_pasta: true
 ~~~
 
-A sincronização por Git Folder é a opção recomendada: ela clona o repositório no workspace e mantém o vínculo com Git. O código, as configurações, os notebooks e a documentação ficam disponíveis na árvore de arquivos. A sincronização não executa os notebooks automaticamente.
+Nesse modo, o Genie Code deve considerar todo o conteúdo da pasta `megazord`, respeitando `incluir` e `excluir`. A sincronização por Git Folder é a forma mais simples de disponibilizar a árvore completa.
 
-**Pelo Databricks Workspace:**
-
-1. Configure suas credenciais Git no Databricks.
-2. Abra Workspace e navegue até a pasta onde deseja manter o projeto.
-3. Selecione **Create > Git folder**.
-4. Informe a URL do repositório e o provedor Git.
-5. Escolha o nome da pasta no workspace.
-6. Selecione a branch definida no YAML.
-7. Conclua a clonagem e confirme que a pasta `megazord` está visível.
-8. Abra os notebooks em `megazord/notebooks/databricks`.
-
-A documentação oficial explica a criação e a gestão de Git Folders, inclusive o modo de checkout esparso para sincronizar apenas parte de um repositório.
-
-### Modo B — Aplicar apenas arquivos selecionados
-
-Use quando não quiser sincronizar todo o pacote ou quando for reutilizar somente os notebooks de execução.
-
-Edite:
+### Aplicar apenas arquivos escolhidos
 
 ~~~yaml
 implantacao:
@@ -67,155 +73,164 @@ implantacao:
   arquivos_selecionados:
     - "notebooks/databricks/01_validar_configuracao.py"
     - "notebooks/databricks/02_busca_piloto.py"
-    - "notebooks/databricks/03_persistir_delta.py"
 ~~~
 
-É possível importar uma pasta local inteira para um caminho do Workspace usando o Databricks CLI:
+Os caminhos são relativos à pasta `megazord`. O Genie Code deve aplicar somente os itens listados. Não deve alterar outras pastas.
 
-~~~bash
-databricks workspace import-dir ./megazord/notebooks/databricks /Workspace/Shared/Megazord-RSL/notebooks --overwrite
-~~~
+**Importante:** esses campos são instruções declarativas para o Genie Code e para o procedimento de implantação. Eles não fazem upload sozinhos. A pessoa operadora continua responsável por conferir o destino e as permissões.
 
-Esse comando importa recursivamente o diretório de origem. As extensões dos notebooks são removidas no workspace. Use `--overwrite` somente quando desejar substituir os objetos existentes no destino.
+## 4. Selecionar quais consultas executar
 
-Para importar um arquivo individual, use a operação de importação do Workspace CLI com o formato e a linguagem correspondentes. Confira os comandos da versão instalada do CLI antes de automatizar a operação.
+A seleção das consultas ocorre em `config/selecao.yaml`.
 
-**Importante:** `workspace import-dir` é apropriado para a pasta de notebooks/código-fonte. Para sincronizar todo o repositório, incluindo histórico, YAML e demais arquivos, prefira Git Folders.
-
-## 3. Selecionar quais fontes serão usadas nas buscas
-
-A seleção é configurável de duas formas: manualmente no YAML ou por parâmetro na execução.
-
-### Opção A — Alterar manualmente
-
-Abra `config/fontes.yaml` e ajuste `habilitada` para cada conector automático.
+### Executar todos os arquivos de uma pasta
 
 ~~~yaml
-fontes:
-  openalex:
-    habilitada: true
-  eric:
-    habilitada: false
+execucao:
+  consultas:
+    modo: "todas_da_pasta"
+    pasta: "config/consultas"
+    incluir_subpastas: false
+    arquivos_selecionados: []
 ~~~
 
-Nesse exemplo, as buscas automáticas serão feitas somente no OpenAlex.
+O Megazord carrega todos os arquivos `.yaml` e `.yml` da pasta indicada, em ordem alfabética. Se `incluir_subpastas: true`, também percorre os diretórios internos.
 
-Para ativar OpenAlex e ERIC:
+### Executar somente alguns arquivos
 
 ~~~yaml
-fontes:
-  openalex:
-    habilitada: true
-  eric:
-    habilitada: true
+execucao:
+  consultas:
+    modo: "arquivos_selecionados"
+    pasta: "config/consultas"
+    incluir_subpastas: false
+    arquivos_selecionados:
+      - "01_tar_e_aprendizagem.yaml"
+      - "04_letramento_em_ia.yaml"
 ~~~
 
-As fontes Scopus, Web of Science, SciELO, BDTD, RCAAP e Catálogo CAPES aparecem como fontes de importação bibliográfica. Nesta versão, não têm conector de busca direta homologado. Faça a pesquisa nas interfaces oficiais, exporte RIS/CSV e importe os arquivos no Megazord.
+### Utilizar um único arquivo
 
-### Opção B — Escolher fontes por parâmetro
+~~~yaml
+execucao:
+  consultas:
+    modo: "arquivo_unico"
+    arquivo_unico: "config/consultas.yaml"
+~~~
 
-Na pasta `megazord`, instale as dependências e execute:
+Cada arquivo deve ter uma lista `consultas:` e identificadores únicos. O sistema interrompe a validação quando encontra arquivos ausentes ou identificadores repetidos.
+
+## 5. Selecionar as bases/fontes bibliográficas
+
+A lista de fontes também fica em `config/selecao.yaml`:
+
+~~~yaml
+execucao:
+  fontes:
+    modo: "selecionadas"
+    selecionadas:
+      - "openalex"
+      - "eric"
+~~~
+
+Nesta versão, as fontes com busca direta por API são:
+
+| Identificador | Fonte | Aplicação |
+|---|---|---|
+| `openalex` | OpenAlex | Busca textual de trabalhos acadêmicos |
+| `eric` | ERIC | Busca especializada em Educação |
+
+Para utilizar todas as fontes com API habilitadas em `fontes.yaml`:
+
+~~~yaml
+execucao:
+  fontes:
+    modo: "todas_habilitadas"
+    selecionadas: []
+~~~
+
+Scopus, Web of Science, SciELO, BDTD, RCAAP e Catálogo de Teses e Dissertações CAPES ainda não têm conector de busca direta homologado no projeto. Pesquise nas interfaces oficiais e importe as exportações RIS/CSV. Crossref é usado para enriquecimento pontual por DOI e não será contabilizado como uma base de busca principal.
+
+## 6. Executar e validar pela linha de comando
+
+Na pasta `megazord`, instale as dependências:
 
 ~~~bash
 pip install -e ".[dev]"
 ~~~
 
-Listar as fontes e seus modos de uso:
+Validar a configuração:
 
 ~~~bash
-megazord fontes --config config/fontes.yaml
+megazord validar --selecao config/selecao.yaml --fontes-config config/fontes.yaml
 ~~~
 
-Executar somente OpenAlex:
+Executar todos os arquivos da pasta de consultas em OpenAlex e ERIC:
 
 ~~~bash
-megazord buscar --fontes openalex --limite 20
+megazord buscar --selecao config/selecao.yaml --pasta-consultas config/consultas --todos-consultas-da-pasta --fontes openalex,eric --limite 20
 ~~~
 
-Executar somente ERIC:
+Executar apenas arquivos escolhidos em ERIC:
 
 ~~~bash
-megazord buscar --fontes eric --limite 20
+megazord buscar --selecao config/selecao.yaml --pasta-consultas config/consultas --arquivos-consulta 01_tar_e_aprendizagem.yaml,04_letramento_em_ia.yaml --fontes eric --limite 20
 ~~~
 
-Executar OpenAlex e ERIC:
+Utilizar todas as fontes automáticas habilitadas:
 
 ~~~bash
-megazord buscar --fontes openalex,eric --limite 20
+megazord buscar --todas-fontes-habilitadas --limite 20
 ~~~
 
-Executar todas as fontes com conector automático que estejam habilitadas em `fontes.yaml`:
+Se `--limite` não for informado, o Megazord utiliza `limite_por_consulta_fonte` em `selecao.yaml`. Na primeira execução, mantenha um limite baixo.
 
-~~~bash
-megazord buscar --todas-fontes-automaticas --limite 20
-~~~
+## 7. Utilizar o Genie Code
 
-O parâmetro `--limite` restringe os registros recuperados por combinação de consulta e fonte. Use um limite pequeno no piloto. A ausência de `--fontes` também utiliza todas as fontes automáticas habilitadas no YAML.
+O Genie Code reconhece instruções em `AGENTS.md` no workspace. Este repositório inclui esse arquivo para orientar o assistente sobre idioma, integridade acadêmica, seleção de pastas e limites de execução.
 
-Se uma fonte ainda não possui conector automático, o comando apresentará erro explicativo. Nesse caso, use `importar-ris` ou `importar-csv`.
+Antes de pedir a implantação, leia:
 
-## 4. Seleção de consultas e idiomas
+- `AGENTS.md`;
+- `config/implantacao_databricks.yaml`;
+- `config/selecao.yaml`;
+- `config/fontes.yaml`;
+- `docs/guia_databricks_genie_code.md`;
+- `docs/prompt_genie_code.md`.
 
-As expressões ficam em `config/consultas.yaml`. Cada consulta contém identificador, eixo, idioma, expressão lógica, adaptação para o OpenAlex e adaptação para ERIC.
+Prompts prontos:
 
-Para suspender uma consulta sem apagá-la:
+**Aplicar pasta completa, sem executar buscas:**
 
-~~~yaml
-- id: "Q4_LETRAMENTO_IA_EN"
-  ativa: false
-~~~
+> Leia as instruções do projeto e aplique o conteúdo completo de `megazord` no caminho definido em `implantacao_databricks.yaml`. Respeite as exclusões. Não execute notebooks, não crie Jobs e não inicie buscas. Valide a estrutura e reporte os arquivos aplicados.
 
-Para executar uma consulta em apenas um idioma, desative temporariamente as demais consultas ou crie uma cópia versionada do arquivo de configuração. Não altere a estratégia após o início de uma busca principal sem registrar a decisão no histórico metodológico.
+**Aplicar somente alguns notebooks:**
 
-**Limitação importante:** os provedores possuem mecanismos e sintaxes de busca diferentes. A expressão booleana do protocolo é preservada no diário, mas a expressão enviada a cada API é uma adaptação específica do conector. Não afirme equivalência integral entre os mecanismos sem validá-la.
+> Leia `implantacao_databricks.yaml` e aplique exclusivamente os caminhos listados em `arquivos_selecionados`. Preserve os demais arquivos e não execute os notebooks.
 
-## 5. Parâmetros de implantação e segurança
+**Selecionar consultas e bases:**
 
-O arquivo `config/implantacao_databricks.yaml` possui sinalizadores para controlar a aplicação:
+> Leia `selecao.yaml`. Configure o modo para executar todos os arquivos YAML de `config/consultas`, sem subpastas, e utilizar somente OpenAlex e ERIC. Liste os arquivos e as fontes que serão utilizados. Não execute a busca antes de me mostrar a configuração final.
 
-| Campo | Função | Padrão |
-|---|---|---|
-| `modo` | `pasta_completa` ou `arquivos_selecionados` | pasta completa |
-| `aplicar_toda_a_pasta` | Considera todos os arquivos incluídos na pasta configurada | true |
-| `pasta_codigo` | Pasta raiz do pacote no repositório | megazord |
-| `pasta_destino_workspace` | Destino no Workspace | Shared/Megazord-RSL |
-| `arquivos_selecionados` | Arquivos a aplicar no modo seletivo | lista vazia |
-| `executar_notebooks_apos_aplicar` | Executa notebooks depois da importação | false |
-| `criar_job_automaticamente` | Cria fluxo agendado | false |
-| `executar_buscas_apos_implantar` | Dispara buscas após a implantação | false |
-| `criar_catalogo_ou_esquema` | Cria recursos do Unity Catalog | false |
-| `fontes_selecionadas` | Fontes automáticas escolhidas | OpenAlex e ERIC |
+**Executar um piloto:**
 
-Os sinalizadores são instruções de configuração para a pessoa operadora ou para o Genie Code; não são uma autorização técnica automática nem substituem permissões do workspace.
+> Depois de validar a configuração, execute uma busca-piloto com limite de 20 registros por combinação consulta/fonte, usando somente as fontes e os arquivos selecionados no YAML. Preserve respostas brutas, metadados normalizados, candidatos a duplicidade, diário e erros. Não realize triagem automática.
 
-Nunca coloque credenciais no Git. Use Databricks Secrets ou o mecanismo corporativo aprovado. Não grave PDFs protegidos, tokens ou arquivos pessoais no repositório.
+O prompt completo está em `docs/prompt_genie_code.md`.
 
-## 6. Usar o Genie Code para aplicar o projeto
+## 8. Segurança e integridade
 
-O Genie Code pode ajudar a inspecionar arquivos, preparar notebooks, instalar dependências, adaptar caminhos e executar validações. Para reduzir o risco de alterações fora do escopo, peça que ele leia primeiro:
+- Nunca armazene chaves de API ou tokens no Git.
+- Utilize Databricks Secrets ou o mecanismo corporativo aprovado.
+- Não contorne login, CAPTCHA, paywall, limites ou termos de uso.
+- Não baixe nem publique PDFs protegidos.
+- A busca-piloto não equivale à execução definitiva da revisão.
+- Preserve arquivos brutos e proveniência.
+- Similaridade de títulos gera candidatos à duplicidade, não exclusão automática.
+- A elegibilidade final permanece uma decisão acadêmica humana.
+- Não crie catálogo, esquema, volume, tabela ou Job sem conferir permissões e obter autorização.
 
-- `AGENTS.md` na raiz do repositório;
-- `megazord/config/implantacao_databricks.yaml`;
-- `megazord/config/fontes.yaml`;
-- este guia.
-
-Copie o prompt de `docs/prompt_genie_code.md` e ajuste apenas o caminho da pasta, o modo de aplicação e as fontes selecionadas.
-
-O Genie Code reconhece arquivos de instrução `AGENTS.md` e `CLAUDE.md` no workspace. O projeto inclui `AGENTS.md` para orientar essas tarefas.
-
-## 7. Validação antes de executar buscas
-
-1. Execute o notebook `01_validar_configuracao.py`.
-2. Confirme o protocolo, consultas ativas e fontes selecionadas.
-3. Instale/valide as dependências.
-4. Execute o notebook `02_busca_piloto.py` ou o comando CLI com limite de 20.
-5. Inspecione os registros, os erros e o diário de execução.
-6. Confirme se as strings e os campos enviados correspondem ao protocolo.
-7. Só depois decida se está pronto para uma execução mais ampla.
-
-O notebook de persistência Delta permanece bloqueado por padrão até catálogo, esquema, caminho e permissões serem configurados. A criação de Job/agendamento é uma etapa posterior.
-
-## 8. Referências oficiais do Databricks
+## 9. Referências oficiais do Databricks
 
 - Pastas Git: https://docs.databricks.com/aws/en/repos/git-operations-with-repos/
 - Conceitos de pastas Git: https://docs.databricks.com/aws/pt/repos/git-folders-concepts
