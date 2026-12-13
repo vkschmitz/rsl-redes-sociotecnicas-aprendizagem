@@ -180,7 +180,7 @@ def executar_buscas(
     caminho_consultas: str | None,
     caminho_fontes: str,
     pasta_saida: str,
-    limite: int = 100,
+    limite: int | None = None,
     email_openalex: str | None = None,
     caminho_selecao: str | None = "config/selecao.yaml",
     pasta_consultas: str | None = None,
@@ -191,6 +191,9 @@ def executar_buscas(
     todas_fontes_habilitadas: bool = False,
 ) -> dict[str, Any]:
     """Executa consultas e fontes escolhidas, registrando também falhas parciais."""
+    cfg_execucao = _carregar_selecao(caminho_selecao)
+    if limite is None:
+        limite = int(cfg_execucao.get("limite_por_consulta_fonte", 100))
     if limite <= 0:
         raise ValueError("O limite por consulta e fonte deve ser maior que zero.")
 
