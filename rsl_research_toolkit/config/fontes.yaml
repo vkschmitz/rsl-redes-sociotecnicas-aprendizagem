@@ -1,0 +1,33 @@
+fontes:
+  openalex:
+    habilitada: true
+    tipo: "api"
+    url_base: "https://api.openalex.org"
+    endpoint: "/works"
+    limite_por_pagina: 100
+    intervalo_minimo_segundos: 0.2
+    nota: "A busca textual do provedor não executa necessariamente a expressão booleana integral. A consulta lógica e a adaptação enviada ficam registradas separadamente."
+  eric:
+    habilitada: true
+    tipo: "api"
+    url_base: "https://api.ies.ed.gov/eric/"
+    limite_por_pagina: 200
+    intervalo_minimo_segundos: 0.5
+    nota: "A sintaxe da API ERIC deve ser conferida em busca-piloto; a expressão lógica do protocolo é preservada no diário."
+  crossref:
+    habilitada: true
+    tipo: "enriquecimento_por_doi"
+    url_base: "https://api.crossref.org/works/"
+    contabilizar_como_busca_principal: false
+  importacao_bibliografica:
+    habilitada: true
+    formatos: ["RIS", "CSV"]
+    fontes_previstas: ["Scopus", "Web of Science", "SciELO", "BDTD", "RCAAP", "Catálogo CAPES"]
+  nao_homologadas_para_busca_direta:
+    - "Scopus"
+    - "Web of Science"
+    - "SciELO"
+    - "BDTD"
+    - "RCAAP"
+    - "Catálogo de Teses e Dissertações CAPES"
+    motivo: "A integração direta depende de validação de endpoint, sintaxe, credenciais, licenças e termos de uso."

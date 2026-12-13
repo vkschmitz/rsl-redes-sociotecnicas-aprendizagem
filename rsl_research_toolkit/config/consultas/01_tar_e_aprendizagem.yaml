@@ -1,0 +1,15 @@
+consultas:
+  - id: "Q1_TAR_APRENDIZAGEM_EN"
+    eixo: "TAR e aprendizagem no trabalho"
+    idioma: "en"
+    expressao_logica: '("Actor-Network Theory" OR "Actor Network Theory" OR "sociotechnical networks" OR sociomateriality) AND ("workplace learning" OR "work-based learning" OR "organizational learning")'
+    termos_openalex: '"Actor-Network Theory" "workplace learning"'
+    termos_eric: '"Actor-Network Theory" AND "workplace learning"'
+    ativa: true
+  - id: "Q1_TAR_APRENDIZAGEM_PT"
+    eixo: "TAR e aprendizagem no trabalho"
+    idioma: "pt"
+    expressao_logica: '("Teoria Ator-Rede" OR "teoria do ator-rede" OR "redes sociotécnicas" OR sociomaterialidade) AND ("aprendizagem no trabalho" OR "aprendizagem organizacional" OR "educação corporativa")'
+    termos_openalex: '"Teoria Ator-Rede" "aprendizagem organizacional"'
+    termos_eric: '"Teoria Ator-Rede" AND "aprendizagem organizacional"'
+    ativa: true

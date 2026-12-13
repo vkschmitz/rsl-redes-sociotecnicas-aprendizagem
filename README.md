@@ -15,6 +15,10 @@ A revisão investiga como a aprendizagem em ambientes corporativos é constituí
 
 > Este repositório contém o protocolo e a infraestrutura de pesquisa. Nenhum resultado de busca, número de estudos, seleção ou síntese deve ser considerado produzido até que os procedimentos sejam executados, registrados e auditados.
 
+## Descrição do repositório
+
+Revisão Sistemática de Literatura, utilizando bibliotecas Pandas e o scikit-learn, ambas de código aberto.
+
 ## Pergunta orientadora provisória
 
 Como a literatura científica descreve a constituição, a mediação e a estabilização de redes sociotécnicas de aprendizagem em ambientes corporativos, considerando as relações entre atores humanos, tecnologias digitais, dados e práticas organizacionais?
@@ -37,9 +41,10 @@ A pergunta é provisória e deverá ser validada com a orientação acadêmica a
 | `dados/brutos/` | Exportações originais das bases, preservadas sem edição |
 | `dados/processados/` | Arquivos normalizados, deduplicados e preparados para análise |
 | `dados/modelos/` | Modelos vazios de planilhas e formulários |
-| `src/` | Rotinas de processamento e auditoria |
+| `src/` | Rotinas de processamento e auditoria existentes |
 | `testes/` | Testes automatizados |
 | `registros/` | Diário de decisões e histórico de execução |
+| `rsl_research_toolkit/` | Motor automatizado de busca, processamento e integração com Databricks |
 
 ## Fluxo de trabalho
 
@@ -51,7 +56,7 @@ A pergunta é provisória e deverá ser validada com a orientação acadêmica a
 6. Realizar triagem por título/resumo e texto completo, registrando motivos de exclusão.
 7. Extrair dados dos estudos incluídos.
 8. Avaliar qualidade e limitações metodológicas, de acordo com o tipo de estudo.
-9. Sintetizar os achados e preencher o fluxo PRISMA 2020.
+9. Sintetizar os achados e preencher o fluxo PRISMA aplicável ao desenho final.
 10. Revisar referências e citações conforme normas ABNT vigentes.
 
 ## Princípios de integridade
@@ -65,6 +70,22 @@ A pergunta é provisória e deverá ser validada com a orientação acadêmica a
 - Não aplicar classificação automática como decisão final de inclusão ou exclusão.
 - Manter TAR como eixo teórico principal e semiótica como lente complementar.
 
+## RSL Research Toolkit — automação da revisão
+
+O RSL Research Toolkit acrescenta um fluxo em Python, com Pandas e scikit-learn, para executar buscas em fontes com API disponível, importar exportações bibliográficas, preservar os resultados brutos, normalizar metadados, identificar possíveis duplicidades e preparar arquivos para triagem humana.
+
+- [Documentação do RSL Research Toolkit](rsl_research_toolkit/README.md)
+- [Protocolo metodológico da automação](rsl_research_toolkit/config/protocolo.yaml)
+- [Consultas por eixo temático](rsl_research_toolkit/config/consultas/)
+- [Fontes e conectores disponíveis](rsl_research_toolkit/config/fontes.yaml)
+- [Seleção de consultas e fontes](rsl_research_toolkit/config/selecao.yaml)
+- [Configuração de implantação Databricks](rsl_research_toolkit/config/implantacao_databricks.yaml)
+- [Guia de implantação para outras pessoas](rsl_research_toolkit/docs/guia_databricks_para_outras_pessoas.md)
+- [Instruções e prompt para Genie Code](rsl_research_toolkit/docs/prompt_genie_code.md)
+- [Prompt reutilizável para Genie Code](rsl_research_toolkit/docs/prompt_genie_code.md)
+
+A primeira versão automatiza consultas nas APIs do OpenAlex e ERIC, permite consulta de metadados por DOI no Crossref e importa arquivos RIS/CSV exportados de outras bases. Não realiza raspagem de páginas, não contorna autenticação e não baixa textos protegidos.
+
 ## Como começar
 
 Leia, nesta ordem:
@@ -75,7 +96,7 @@ Leia, nesta ordem:
 4. [Critérios de elegibilidade](docs/03_criterios_elegibilidade.md)
 5. [Estratégia de busca](docs/04_estrategia_de_busca.md)
 6. [Fontes de informação](docs/05_fontes_de_informacao.md)
-7. [Triagem e PRISMA 2020](docs/06_triagem_prisma.md)
+7. [Triagem e PRISMA](docs/06_triagem_prisma.md)
 8. [Matriz de extração](docs/07_matriz_extracao.md)
 9. [Avaliação crítica](docs/08_avaliacao_critica.md)
 10. [Plano de síntese](docs/09_plano_sintese.md)
@@ -84,9 +105,9 @@ Leia, nesta ordem:
 
 ## Execução local
 
-Requisitos: Python 3.10 ou superior.
+Requisitos do projeto original: Python 3.10 ou superior.
 
-```bash
+~~~bash
 python -m venv .venv
 # Windows
 .venv\\Scripts\\activate
@@ -94,14 +115,14 @@ python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 python -m src.auditar_registros --ajuda
-```
+~~~
 
-Os comandos operacionais serão documentados em `src/README.md`. O pipeline trabalha com arquivos exportados das bases; não contorna autenticação, paywall, termos de uso ou limites de API.
+Para executar a automação, consulte [RSL Research Toolkit — instalação e uso](rsl_research_toolkit/README.md).
 
 ## Status
 
-**Fase atual:** estruturação e validação do protocolo.  
-**Próximo marco:** validação da pergunta, dos critérios e das fontes com a orientação acadêmica.  
+**Fase atual:** estruturação e validação do protocolo e do motor inicial de automação.  
+**Próximo marco:** validar a pergunta, os critérios e as fontes com a orientação acadêmica; depois realizar uma busca-piloto controlada.  
 **Horizonte de pesquisa:** conclusão prevista para agosto de 2027.
 
 ## Licença e uso
