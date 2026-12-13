@@ -2,34 +2,49 @@
 # MAGIC %md
 # MAGIC # Megazord — 01. Validar configuração
 # MAGIC
-# MAGIC Verifica os arquivos YAML antes de qualquer coleta. Não executa buscas nem cria tabelas.
+# MAGIC Valida o protocolo, todos os arquivos de consulta selecionados e as fontes.
+# MAGIC Não executa buscas nem cria tabelas.
 
 # COMMAND ----------
 
 from pathlib import Path
-import yaml
+import sys
 
-RAIZ = Path.cwd()
-CAMINHO_CONSULTAS = RAIZ / "config" / "consultas.yaml"
-CAMINHO_FONTES = RAIZ / "config" / "fontes.yaml"
-CAMINHO_PROTOCOLO = RAIZ / "config" / "protocolo.yaml"
+# Ajuste para o caminho real do Git Folder, caso Path.cwd() não aponte para a pasta megazord.
+PASTA_MEGAZORD = Path.cwd()
+PASTA_PACOTE = PASTA_MEGAZORD / "src"
+if str(PASTA_PACOTE) not in sys.path:
+    sys.path.insert(0, str(PASTA_PACOTE))
 
-for caminho in (CAMINHO_CONSULTAS, CAMINHO_FONTES, CAMINHO_PROTOCOLO):
+from megazord.execucao import carregar_consultas, selecionar_fontes, validar_configuracoes
+
+CAMINHO_SELECAO = PASTA_MEGAZORD / "config" / "selecao.yaml"
+CAMINHO_FONTES = PASTA_MEGAZORD / "config" / "fontes.yaml"
+CAMINHO_PROTOCOLO = PASTA_MEGAZORD / "config" / "protocolo.yaml"
+
+for caminho in (CAMINHO_SELECAO, CAMINHO_FONTES, CAMINHO_PROTOCOLO):
     if not caminho.exists():
         raise FileNotFoundError(f"Arquivo não encontrado: {caminho}")
 
-with CAMINHO_CONSULTAS.open(encoding="utf-8") as arquivo:
-    cfg_consultas = yaml.safe_load(arquivo)
-with CAMINHO_FONTES.open(encoding="utf-8") as arquivo:
-    cfg_fontes = yaml.safe_load(arquivo)
-with CAMINHO_PROTOCOLO.open(encoding="utf-8") as arquivo:
-    protocolo = yaml.safe_load(arquivo)
+problemas = validar_configuracoes(
+    caminho_fontes=str(CAMINHO_FONTES),
+    caminho_selecao=str(CAMINHO_SELECAO),
+)
+if problemas:
+    raise ValueError("\n".join(problemas))
 
-consultas = cfg_consultas.get("consultas", [])
-assert consultas, "Nenhuma consulta configurada."
-assert len({c["id"] for c in consultas}) == len(consultas), "IDs de consulta duplicados."
+consultas, arquivos_lidos = carregar_consultas(
+    caminho_selecao=str(CAMINHO_SELECAO)
+)
+fontes = selecionar_fontes(
+    caminho_fontes=str(CAMINHO_FONTES),
+    caminho_selecao=str(CAMINHO_SELECAO),
+)
 
-print(f"Protocolo: {protocolo['protocolo']['id']} — versão {protocolo['protocolo']['versao']}")
+print(f"Arquivos de consulta lidos: {len(arquivos_lidos)}")
+for arquivo in arquivos_lidos:
+    print(f"- {arquivo}")
+print(f"Consultas carregadas: {len(consultas)}")
 print(f"Consultas ativas: {sum(bool(c.get('ativa', True)) for c in consultas)}")
-print(f"Fontes configuradas: {', '.join(cfg_fontes.get('fontes', {}).keys())}")
-print("Validação estrutural concluída. Nenhuma busca foi executada.")
+print(f"Fontes de busca direta selecionadas: {', '.join(fontes)}")
+print("Validação concluída. Nenhuma busca foi executada.")
