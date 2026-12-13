@@ -174,7 +174,7 @@ Não invente resultados, metadados ou contagens. Não execute busca definitiva n
 
 **Executar todos os arquivos de consultas de uma pasta**
 
-> Configure selecao.yaml para executar todos os arquivos YAML da pasta config/consultas, sem incluir subpastas. Use as fontes de buscas selecionadas em implantacao_databricks.yaml. Liste os arquivos, consultas e fontes, valide a configuração e aguarde minha autorização para executar o piloto.
+> Configure selecao.yaml para executar todos os arquivos YAML da pasta config/consultas, sem incluir subpastas. Use as fontes de busca selecionadas em selecao.yaml, na seção execucao.fontes. Liste os arquivos, consultas e fontes, valide a configuração e aguarde minha autorização para executar o piloto.
 
 **Executar somente alguns grupos de consulta**
 
@@ -182,7 +182,7 @@ Não invente resultados, metadados ou contagens. Não execute busca definitiva n
 
 **Pesquisar apenas em uma fonte**
 
-> Em implantacao_databricks.yaml, selecione somente ERIC e mantenha usar_todas_as_fontes_automaticas_habilitadas como false. Confirme que ERIC está habilitada em fontes.yaml. Não inicie a coleta antes de apresentar a configuração efetiva.
+> Em selecao.yaml, selecione somente ERIC em execucao.fontes.fontes_selecionadas e mantenha usar_todas_as_fontes_automaticas_habilitadas como false. Confirme que ERIC está habilitada em fontes.yaml. Não inicie a coleta antes de apresentar a configuração efetiva.
 
 **Pesquisar em todas as fontes automáticas habilitadas**
 
