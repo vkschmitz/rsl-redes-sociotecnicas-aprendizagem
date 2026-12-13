@@ -12,10 +12,13 @@ O Megazord é o motor de apoio à revisão bibliográfica do repositório. Foi c
 - Exportação CSV e RIS para planilhas e Zotero.
 - Diário de busca, contagens, erros e proveniência.
 - Notebooks de apoio à execução no Databricks.
+- Seleção de fontes por arquivo YAML ou por parâmetro de linha de comando.
+- Guia reutilizável para aplicar a pasta inteira ou arquivos selecionados no Databricks.
+- Prompt para Genie Code, orientado pelo arquivo AGENTS.md.
 
 ## O que ainda não está automatizado
 
-Scopus, Web of Science, SciELO, BDTD, RCAAP e Catálogo CAPES ainda não possuem conector de busca direta homologado neste projeto. Nesta versão, os registros dessas fontes entram por arquivos RIS/CSV exportados das interfaces oficiais. A automação direta só será ativada depois de validar endpoint, sintaxe, paginação, cobertura, credenciais e termos de uso.
+Scopus, Web of Science, SciELO, BDTD, RCAAP e Catálogo CAPES ainda não possuem conector de busca direta homologado neste projeto. Nesta versão, seus registros entram por arquivos RIS/CSV exportados das interfaces oficiais. A automação direta só será ativada depois de validar endpoint, sintaxe, paginação, cobertura, credenciais e termos de uso.
 
 O Crossref é usado para enriquecimento por DOI, não como substituto de uma base bibliográfica multidisciplinar.
 
@@ -26,7 +29,7 @@ Requisitos: Python 3.10 ou superior.
 ~~~bash
 python -m venv .venv
 # Windows
-.venv\Scripts\activate
+.venv\\Scripts\\activate
 # Linux/macOS
 source .venv/bin/activate
 pip install -e ".[dev]"
@@ -38,13 +41,41 @@ pip install -e ".[dev]"
 megazord validar --consultas config/consultas.yaml --fontes config/fontes.yaml
 ~~~
 
-## Executar uma busca-piloto
+## Listar as fontes disponíveis
 
 ~~~bash
-megazord buscar --consultas config/consultas.yaml --fontes config/fontes.yaml --saida dados/execucoes --limite 100
+megazord fontes --config config/fontes.yaml
 ~~~
 
-O limite é aplicado por combinação de consulta e fonte. A busca-piloto não deve ser tratada como execução definitiva da revisão.
+O comando diferencia fontes com busca automática disponível de fontes que entram por importação RIS/CSV.
+
+## Selecionar fontes na execução
+
+Somente OpenAlex:
+
+~~~bash
+megazord buscar --fontes openalex --limite 20
+~~~
+
+Somente ERIC:
+
+~~~bash
+megazord buscar --fontes eric --limite 20
+~~~
+
+OpenAlex e ERIC:
+
+~~~bash
+megazord buscar --fontes openalex,eric --limite 20
+~~~
+
+Todas as fontes automáticas habilitadas em `config/fontes.yaml`:
+
+~~~bash
+megazord buscar --todas-fontes-automaticas --limite 20
+~~~
+
+Também é possível selecionar as fontes editando manualmente o campo `habilitada` no arquivo `config/fontes.yaml`. Quando o parâmetro `--fontes` não é informado, o Megazord utiliza todas as fontes automáticas habilitadas no YAML.
 
 ## Importar exportações de outras bases
 
@@ -54,6 +85,17 @@ megazord importar-csv --arquivo caminho/para/exportacao.csv --fonte scielo --sai
 ~~~
 
 Fontes aceitas como rótulo de proveniência incluem Scopus, Web of Science, SciELO, BDTD, RCAAP e Catálogo CAPES. O rótulo informa a origem declarada da exportação; não valida por si só o conteúdo do arquivo.
+
+## Aplicar no Databricks
+
+Leia o [guia de implantação para outras pessoas](docs/guia_databricks_para_outras_pessoas.md). A seleção de pasta, arquivos e fontes é feita em `config/implantacao_databricks.yaml`.
+
+- `pasta_completa`: aplica/sincroniza todo o pacote selecionado.
+- `arquivos_selecionados`: aplica somente os caminhos listados.
+- `fontes_selecionadas`: define quais conectores automáticos serão usados.
+- `executar_buscas_apos_implantar`: permanece false por padrão.
+
+O [prompt para Genie Code](docs/prompt_genie_code.md) permite que o assistente leia a configuração e aplique o escopo definido. O arquivo `AGENTS.md` na raiz contém instruções permanentes para esse fluxo.
 
 ## Saídas
 
@@ -71,23 +113,13 @@ Os registros originais não são apagados quando se identificam duplicidades. A 
 
 ## Testes
 
+Na pasta `megazord`:
+
 ~~~bash
 pytest
 ~~~
 
-## Uso no Databricks
-
-1. Adicione o repositório como Git Folder no workspace.
-2. Abra os notebooks em notebooks/databricks.
-3. Configure um Volume Unity Catalog para as saídas.
-4. Execute primeiro o notebook de validação.
-5. Execute a busca-piloto com limite reduzido.
-6. Revise contagens, logs e arquivos gerados.
-7. Persista tabelas somente depois de validar catálogo, esquema, volume e permissões.
-
-A implantação de um Lakeflow Job deve ocorrer depois da primeira execução manual bem-sucedida.
-
-## Integridade
+## Integridade e limitações
 
 - Nenhuma chave de API deve ser armazenada no Git.
 - As APIs são chamadas com limites, timeout e tentativas controladas.
