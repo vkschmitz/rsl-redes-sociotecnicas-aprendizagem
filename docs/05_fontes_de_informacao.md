@@ -1,42 +1,74 @@
 # 05. Fontes de informação
 
-## 1. Fontes prioritárias para avaliação
+## 1. Bases bibliográficas e fontes de registros
 
-| Fonte | Cobertura útil | Acesso/automação | Papel proposto |
+A seleção das fontes deve ser justificada por cobertura temática, geográfica, documental e pela capacidade de recuperar estudos pertinentes. As expressões serão adaptadas à sintaxe de cada provedor. A execução em uma interface agregadora não substitui o registro das bases efetivamente consultadas.
+
+| Fonte | Natureza | Cobertura útil | Forma de acesso prevista |
 |---|---|---|---|
-| Scopus | Multidisciplinar, citações e metadados | Acesso institucional e API sujeitos a licença | Fonte prioritária, se houver acesso |
-| Web of Science | Multidisciplinar, índices de citação | Acesso institucional e API sujeitos a licença | Fonte prioritária, se houver acesso |
-| ERIC | Educação e pesquisa educacional | Pesquisa pública; opções de exportação variam | Fonte central para educação |
-| SciELO | Produção científica, especialmente América Latina | Pesquisa e acesso aberto; recursos variam | Fonte central para produção regional |
-| RCAAP | Repositórios científicos de Portugal | Acesso aberto e serviços variáveis | Complementar para Portugal |
-| OpenAlex | Catálogo aberto de trabalhos, autores e fontes | API pública com limites e políticas próprias | Fonte aberta e enriquecimento |
-| Crossref | Metadados de publicações e DOI | API pública com boas práticas de uso | Enriquecimento e validação |
-| Semantic Scholar | Literatura científica e citações | API com limites e cobertura variável | Fonte complementar |
-| Google Scholar | Ampla descoberta, cobertura heterogênea | Não oferece API pública oficial geral para extração sistemática | Busca manual complementar, sem raspagem não autorizada |
+| Scopus | Base bibliográfica multidisciplinar | Educação, Ciências Sociais, Administração, Ciência da Informação e tecnologia | Busca na plataforma e exportação RIS/CSV; API condicionada a credenciais e licença |
+| ERIC | Base bibliográfica especializada em Educação | Aprendizagem, formação, educação profissional e tecnologia educacional | API pública para busca programática |
+| SciELO | Rede/coleção de periódicos científicos | Produção científica latino-americana e publicações em português, espanhol e inglês | Busca na interface; exportação ou API conforme disponibilidade |
+| BDTD | Biblioteca digital agregadora de teses e dissertações | Produção brasileira de pós-graduação | Busca na interface e importação de metadados/exportações |
+| RCAAP | Agregador de repositórios científicos | Produção científica e teses/dissertações portuguesas | Busca no portal; API documentada e interoperabilidade sujeitas à validação do esquema |
+| Web of Science | Base bibliográfica e índice de citações | Cobertura multidisciplinar e rastreamento de citações | Busca e exportação; API condicionada ao produto e à licença |
+| Catálogo de Teses e Dissertações CAPES | Catálogo de produção da pós-graduação brasileira | Teses e dissertações | Busca na interface e importação de registros |
 
-## 2. Estratégia geográfica
+## 2. Fontes abertas de descoberta e enriquecimento
 
-A cobertura internacional não deve ser reduzida a uma amostra de países sem justificativa. A busca deve ser feita em fontes internacionais e regionais, registrando país/afiliação quando os metadados permitirem.
+| Fonte | Papel no projeto | Limite metodológico |
+|---|---|---|
+| OpenAlex | Busca automatizada de trabalhos acadêmicos por API | Cobertura e indexação próprias; não substitui Scopus ou ERIC |
+| Crossref | Consulta e validação de metadados por DOI | Repositório de metadados depositados; não equivale a uma base de busca exaustiva |
+| Semantic Scholar | Possível descoberta suplementar e relações de citação | Cobertura, API e limites devem ser avaliados antes de inclusão no protocolo |
 
-Interesse analítico especial: Brasil, Portugal, Estados Unidos, China e Canadá. Essa atenção não deve se converter em filtro obrigatório de inclusão, pois pode excluir contribuições relevantes de outros contextos.
+A busca estruturada será realizada nas fontes bibliográficas selecionadas. Serviços de metadados e descoberta suplementar terão papel explicitamente documentado, sem substituir as bases escolhidas.
 
-## 3. Recomendações práticas
+## 3. Estratégia de cobertura geográfica
 
-1. Confirmar acesso institucional a Scopus e Web of Science.
-2. Executar buscas nas fontes abertas e educacionais, mesmo se houver bases comerciais.
-3. Registrar separadamente consultas em interfaces diferentes.
-4. Evitar somar resultados de fontes sem antes deduplicar.
-5. Não interpretar ausência de resultado em uma base como ausência de produção científica.
-6. Documentar limitações de idioma, indexação, API e cobertura geográfica.
+A revisão será conduzida em fontes internacionais e regionais. Brasil, Portugal e Estados Unidos são recortes de interesse para explorar a produção, mas não constituem filtros obrigatórios de inclusão, a menos que essa delimitação seja justificada e aprovada no protocolo.
 
-## 4. Automação e limites
+País de afiliação, país do estudo e país de publicação são dimensões diferentes e devem ser registrados separadamente quando os metadados permitirem.
 
-O pipeline deste repositório automatiza tratamento de arquivos exportados, normalização, deduplicação e relatórios. A coleta automática pela API só deverá ser habilitada para fontes cuja documentação, credenciais, licença e termos permitam o uso pretendido.
+## 4. Estratégia de automação
 
-- **OpenAlex:** pode apoiar coleta e enriquecimento por API; respeitar limites, atribuição e política vigente.
-- **Crossref:** útil para validar DOI e metadados; não é índice completo de conteúdo científico.
-- **Semantic Scholar:** usar API oficial, se disponível para a finalidade e dentro dos limites.
-- **Scopus/Web of Science:** integração depende de assinatura, credenciais e autorização.
-- **Google Scholar:** não automatizar por raspagem. Usar busca manual e registrar procedimento.
+A automação será progressiva e respeitará documentação, credenciais, licenças, políticas de uso e limites de cada fonte.
 
-Nenhum robô deve contornar paywalls, autenticação, CAPTCHA, limites ou termos de uso.
+### Conectores implementados na primeira versão
+
+- **OpenAlex:** consulta automatizada ao endpoint de trabalhos, com suporte a paginação e registro dos parâmetros enviados.
+- **ERIC:** consulta automatizada à API de pesquisa, com paginação por início e quantidade de registros.
+- **Crossref:** consulta de metadados de um DOI para enriquecimento e validação bibliográfica; não será contabilizado como busca principal no MVP.
+- **RIS/CSV:** importação de exportações bibliográficas realizadas nas interfaces de Scopus, Web of Science, SciELO, BDTD, RCAAP e Catálogo CAPES, conforme os formatos disponibilizados por cada fonte.
+
+### Conectores ainda não homologados
+
+A automação direta de SciELO, BDTD, RCAAP, Scopus e Web of Science permanece condicionada à validação dos endpoints, dos campos de busca, dos formatos de resposta, das licenças e das credenciais. Até essa validação, os registros dessas fontes serão importados por exportação bibliográfica ou procedimento documentado.
+
+Não utilizar raspagem não autorizada, contorno de autenticação, CAPTCHA, paywall ou limites de uso. Não armazenar PDFs protegidos em repositório público.
+
+## 5. Registro de proveniência
+
+Cada registro deve manter:
+
+- fonte de origem;
+- identificador atribuído pela fonte;
+- consulta e identificador da consulta;
+- data e hora da recuperação;
+- parâmetros enviados;
+- total informado pelo provedor;
+- quantidade efetivamente recuperada;
+- arquivo de exportação ou resposta original;
+- transformações aplicadas;
+- vínculo com o registro normalizado.
+
+A mesma publicação pode ser recuperada por várias fontes. A deduplicação não deve apagar a proveniência: todas as origens precisam permanecer registradas.
+
+## 6. Observações metodológicas
+
+1. Não somar diretamente totais de fontes diferentes sem deduplicação.
+2. Não interpretar ausência de resultados em uma fonte como ausência de produção científica.
+3. Registrar limites de paginação e resultados truncados.
+4. Distinguir bases bibliográficas, agregadores de repositórios, serviços de metadados e estratégias de rastreamento de citações.
+5. Validar a cobertura das fontes com estudos-sentinela.
+6. Documentar indisponibilidades, falhas, mudanças de interface e limitações de acesso.
