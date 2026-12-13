@@ -7,22 +7,21 @@ O Megazord é o motor de apoio à revisão bibliográfica do repositório. Foi c
 - Busca programática no OpenAlex e no ERIC.
 - Consulta pontual ao Crossref por DOI para conferência de metadados.
 - Importação de arquivos RIS e CSV exportados de outras bases.
-- Normalização de metadados em uma estrutura comum.
-- Identificação de duplicidades exatas por DOI e candidatos por similaridade de título.
-- Exportação CSV e RIS para planilhas e Zotero.
-- Diário de busca, contagens, erros e proveniência.
-- Notebooks de apoio à execução no Databricks.
-- Seleção de fontes por arquivo YAML ou por parâmetro de linha de comando.
-- Guia reutilizável para aplicar a pasta inteira ou arquivos selecionados no Databricks.
-- Prompt para Genie Code, orientado pelo arquivo AGENTS.md.
+- Organização das consultas em arquivos YAML por tema.
+- Seleção de todos os arquivos de uma pasta, somente arquivos escolhidos ou um arquivo único.
+- Seleção de fontes bibliográficas por YAML ou parâmetro de execução.
+- Normalização de metadados, deduplicação candidata e exportação RIS/CSV.
+- Notebooks e guias reutilizáveis para Databricks e Genie Code.
 
-## O que ainda não está automatizado
+## Fontes e limites de automação
 
-Scopus, Web of Science, SciELO, BDTD, RCAAP e Catálogo CAPES ainda não possuem conector de busca direta homologado neste projeto. Nesta versão, seus registros entram por arquivos RIS/CSV exportados das interfaces oficiais. A automação direta só será ativada depois de validar endpoint, sintaxe, paginação, cobertura, credenciais e termos de uso.
+A busca direta por API está implementada nesta versão para OpenAlex e ERIC.
 
-O Crossref é usado para enriquecimento por DOI, não como substituto de uma base bibliográfica multidisciplinar.
+O Crossref é usado para enriquecimento pontual por DOI, não como substituto de uma base de busca multidisciplinar.
 
-## Instalação local
+Scopus, Web of Science, SciELO, BDTD, RCAAP e Catálogo CAPES ainda não possuem conectores de busca direta homologados. Seus resultados devem ser exportados das interfaces oficiais em RIS/CSV e importados no Megazord. A automação direta só será ativada depois de validar endpoint, sintaxe, paginação, cobertura, credenciais e termos de uso.
+
+## Instalação
 
 Requisitos: Python 3.10 ou superior.
 
@@ -35,62 +34,46 @@ source .venv/bin/activate
 pip install -e ".[dev]"
 ~~~
 
-## Validar a configuração
+## Arquivos de configuração
+
+| Arquivo | Finalidade |
+|---|---|
+| `config/protocolo.yaml` | Pergunta, desenho metodológico e idioma |
+| `config/consultas/` | Arquivos YAML organizados por eixo temático |
+| `config/consultas.yaml` | Arquivo único agregado, mantido para compatibilidade |
+| `config/fontes.yaml` | Conectores disponíveis e habilitação |
+| `config/selecao.yaml` | Modo de seleção das consultas, pasta, arquivos, fontes e limite |
+| `config/implantacao_databricks.yaml` | Escopo de aplicação/sincronização de código no Databricks |
+
+**Importante:** `implantacao_databricks.yaml` controla a pasta de código aplicada no Workspace. `selecao.yaml` controla a pasta de consultas e as fontes bibliográficas usadas na busca. São duas configurações diferentes.
+
+## Validar a seleção
 
 ~~~bash
-megazord validar --selecao config/selecao.yaml
+megazord validar --selecao config/selecao.yaml --fontes-config config/fontes.yaml
 ~~~
 
-## Listar as fontes disponíveis
-
-~~~bash
-megazord fontes --config config/fontes.yaml
-~~~
-
-O comando diferencia fontes com busca automática disponível de fontes que entram por importação RIS/CSV.
-
-## Selecionar fontes na execução
-
-Somente OpenAlex:
-
-~~~bash
-megazord buscar --fontes openalex --limite 20
-~~~
-
-Somente ERIC:
-
-~~~bash
-megazord buscar --fontes eric --limite 20
-~~~
-
-OpenAlex e ERIC:
-
-~~~bash
-megazord buscar --fontes openalex,eric --limite 20
-~~~
-
-Todas as fontes automáticas habilitadas em `config/fontes.yaml`:
-
-~~~bash
-megazord buscar --todas-fontes-automaticas --limite 20
-~~~
-
-Também é possível selecionar as fontes editando manualmente o campo `habilitada` no arquivo `config/fontes.yaml`. Quando o parâmetro `--fontes` não é informado, o Megazord utiliza todas as fontes automáticas habilitadas no YAML.
-
-## Seleção de pasta, arquivos e fontes
-
-A seleção padrão está em `config/selecao.yaml`. Use `todas_da_pasta` para ler todos os YAML da pasta definida, `arquivos_selecionados` para ler somente os arquivos indicados ou `arquivo_unico` para usar um único arquivo.
-
-A lista de fontes em `selecionadas` define quais conectores de busca direta serão chamados. Nesta versão, apenas `openalex` e `eric` estão habilitados para consulta direta. Outras bases devem ser importadas por RIS/CSV até a homologação dos conectores.
-
-O modo de seleção também pode ser sobrescrito por parâmetros:
+## Executar todos os arquivos de uma pasta
 
 ~~~bash
 megazord buscar --selecao config/selecao.yaml --pasta-consultas config/consultas --todos-consultas-da-pasta --fontes openalex,eric --limite 20
+~~~
+
+## Executar arquivos específicos
+
+~~~bash
 megazord buscar --selecao config/selecao.yaml --pasta-consultas config/consultas --arquivos-consulta 01_tar_e_aprendizagem.yaml,04_letramento_em_ia.yaml --fontes eric --limite 20
 ~~~
 
-Veja o [guia Databricks e Genie Code](docs/guia_databricks_genie_code.md) para instruções detalhadas.
+## Utilizar todas as fontes automáticas habilitadas
+
+~~~bash
+megazord buscar --todas-fontes-habilitadas --limite 20
+~~~
+
+Se `--limite` não for informado, o Megazord utiliza `limite_por_consulta_fonte` definido em `config/selecao.yaml`. O limite é aplicado por combinação de consulta e fonte.
+
+Também é possível alterar manualmente `config/selecao.yaml` e `config/fontes.yaml`. Os parâmetros de linha de comando sobrescrevem a seleção do YAML somente naquela execução e devem ser registrados no diário.
 
 ## Importar exportações de outras bases
 
@@ -99,18 +82,17 @@ megazord importar-ris --arquivo caminho/para/exportacao.ris --fonte scopus --sai
 megazord importar-csv --arquivo caminho/para/exportacao.csv --fonte scielo --saida dados/importados
 ~~~
 
-Fontes aceitas como rótulo de proveniência incluem Scopus, Web of Science, SciELO, BDTD, RCAAP e Catálogo CAPES. O rótulo informa a origem declarada da exportação; não valida por si só o conteúdo do arquivo.
+A origem declarada no parâmetro `--fonte` será preservada como proveniência do registro.
 
 ## Aplicar no Databricks
 
-Leia o [guia de implantação para outras pessoas](docs/guia_databricks_para_outras_pessoas.md). A seleção de pasta, arquivos e fontes é feita em `config/implantacao_databricks.yaml`.
+Comece por estes documentos:
 
-- `pasta_completa`: aplica/sincroniza todo o pacote selecionado.
-- `arquivos_selecionados`: aplica somente os caminhos listados.
-- `fontes_selecionadas`: define quais conectores automáticos serão usados.
-- `executar_buscas_apos_implantar`: permanece false por padrão.
+- [Guia de implantação para outras pessoas](docs/guia_databricks_para_outras_pessoas.md)
+- [Guia rápido de seleção de consultas e fontes com Genie Code](docs/guia_databricks_genie_code.md)
+- [Prompt reutilizável para Genie Code](docs/prompt_genie_code.md)
 
-O [prompt para Genie Code](docs/prompt_genie_code.md) permite que o assistente leia a configuração e aplique o escopo definido. O arquivo `AGENTS.md` na raiz contém instruções permanentes para esse fluxo.
+O arquivo `AGENTS.md` na raiz contém instruções permanentes para que o Genie Code leia as configurações e respeite o escopo definido.
 
 ## Saídas
 
@@ -134,13 +116,12 @@ Na pasta `megazord`:
 pytest
 ~~~
 
-## Integridade e limitações
+## Integridade da pesquisa
 
 - Nenhuma chave de API deve ser armazenada no Git.
-- As APIs são chamadas com limites, timeout e tentativas controladas.
-- Falhas de uma fonte não apagam resultados de outras.
-- A consulta efetivamente enviada ao provedor é preservada no diário.
-- Resultados recuperados não são sinônimos de estudos incluídos.
+- Respeite limites, políticas, credenciais e licenças das fontes.
+- Não contorne autenticação, paywall, CAPTCHA ou limites de uso.
+- Não publique PDFs protegidos.
+- Resultados recuperados não são estudos incluídos.
 - A elegibilidade final permanece sob decisão da pesquisadora.
-- Não são baixados textos completos protegidos nem contornados paywalls.
-- Não se inventam DOI, autoria, resumo, periódico ou ano.
+- Não invente DOI, autoria, resumo, periódico, ano ou contagens.
