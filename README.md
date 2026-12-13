@@ -84,6 +84,14 @@ O Megazord acrescenta um fluxo em Python, com Pandas e scikit-learn, para execut
 
 A primeira versão automatiza consultas nas APIs do OpenAlex e ERIC, permite consulta de metadados por DOI no Crossref e importa arquivos RIS/CSV exportados de outras bases. Não realiza raspagem de páginas, não contorna autenticação e não baixa textos protegidos.
 
+## Seleção de consultas e fontes no Databricks
+
+A configuração `megazord/config/selecao.yaml` permite executar todos os arquivos YAML de uma pasta, apenas arquivos escolhidos ou um arquivo único. Também permite selecionar as fontes bibliográficas com conector direto habilitado. Os sinalizadores podem ser alterados manualmente ou solicitados ao Genie Code.
+
+- [Guia de uso no Databricks e Genie Code](megazord/docs/guia_databricks_genie_code.md)
+- [Arquivo de seleção de pastas, consultas e fontes](megazord/config/selecao.yaml)
+- [Consultas organizadas por eixo temático](megazord/config/consultas/)
+
 ## Como começar
 
 Leia, nesta ordem:
