@@ -45,7 +45,7 @@ def criar_parser():
     buscar.add_argument("--todas-fontes-habilitadas", action="store_true")
     buscar.add_argument("--incluir-subpastas", action="store_true", default=None)
     buscar.add_argument("--saida", default="dados/execucoes")
-    buscar.add_argument("--limite", type=int, default=100)
+    buscar.add_argument("--limite", type=int, default=None, help="Substitui o limite definido em selecao.yaml.")
     buscar.add_argument("--email-openalex", default=None)
 
     for nome in ("importar-ris", "importar-csv"):
@@ -101,7 +101,7 @@ def main():
         return
 
     if args.comando == "buscar":
-        if args.limite <= 0:
+        if args.limite is not None and args.limite <= 0:
             parser.error("--limite deve ser maior que zero.")
         opcoes = _parametros_selecao(args)
         resumo = executar_buscas(
