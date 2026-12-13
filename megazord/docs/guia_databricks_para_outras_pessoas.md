@@ -162,57 +162,53 @@ A configuração antiga `config/consultas.yaml` continua disponível para compat
 
 ## 5. Escolher quais fontes/repositórios acadêmicos serão pesquisados
 
-A seleção da execução é feita em `config/implantacao_databricks.yaml`, na seção `buscas`. A disponibilidade técnica de cada conector é controlada em `config/fontes.yaml`.
+A seleção das fontes desta execução fica em `config/selecao.yaml`, na seção `execucao.fontes`. A disponibilidade técnica de cada conector é controlada em `config/fontes.yaml`. O arquivo `config/implantacao_databricks.yaml` é reservado à aplicação/sincronização do código no Workspace.
 
 ### Opção A — Escolher as fontes manualmente
 
-Edite a seção:
+Edite a seção `execucao.fontes` de `config/selecao.yaml`:
 
 ~~~yaml
-buscas:
-  usar_todas_as_fontes_automaticas_habilitadas: false
-  fontes_selecionadas:
-    - "openalex"
-    - "eric"
-  fontes_por_importacao_manual:
-    - "scopus"
-    - "web_of_science"
-    - "scielo"
-    - "bdtd"
-    - "rcaap"
-    - "catalogo_capes"
-  limite_por_consulta_e_fonte: 20
-  idiomas:
-    - "pt"
-    - "en"
+execucao:
+  fontes:
+    usar_todas_as_fontes_automaticas_habilitadas: false
+    fontes_selecionadas:
+      - "openalex"
+      - "eric"
+  limite_por_consulta_fonte: 20
 ~~~
+
+As bases que entram por exportação manual (RIS/CSV) podem ser registradas no diário de importação e no campo de proveniência de cada arquivo; não as inclua como conectores de busca direta enquanto não estiverem homologadas.
 
 Para pesquisar somente no OpenAlex:
 
 ~~~yaml
-buscas:
-  usar_todas_as_fontes_automaticas_habilitadas: false
-  fontes_selecionadas:
-    - "openalex"
+execucao:
+  fontes:
+    usar_todas_as_fontes_automaticas_habilitadas: false
+    fontes_selecionadas:
+      - "openalex"
 ~~~
 
 Para pesquisar somente no ERIC:
 
 ~~~yaml
-buscas:
-  usar_todas_as_fontes_automaticas_habilitadas: false
-  fontes_selecionadas:
-    - "eric"
+execucao:
+  fontes:
+    usar_todas_as_fontes_automaticas_habilitadas: false
+    fontes_selecionadas:
+      - "eric"
 ~~~
 
 Para utilizar OpenAlex e ERIC:
 
 ~~~yaml
-buscas:
-  usar_todas_as_fontes_automaticas_habilitadas: false
-  fontes_selecionadas:
-    - "openalex"
-    - "eric"
+execucao:
+  fontes:
+    usar_todas_as_fontes_automaticas_habilitadas: false
+    fontes_selecionadas:
+      - "openalex"
+      - "eric"
 ~~~
 
 ### Opção B — Utilizar todas as fontes automáticas habilitadas
@@ -230,9 +226,11 @@ O Megazord utilizará somente os conectores de busca direta implementados e habi
 | Arquivo/campo | Responsabilidade |
 |---|---|
 | `config/fontes.yaml` — `habilitada` | Indica se o conector está disponível para uso |
-| `config/implantacao_databricks.yaml` — `buscas.fontes_selecionadas` | Define quais fontes entram nesta execução |
-| `config/implantacao_databricks.yaml` — `usar_todas_as_fontes_automaticas_habilitadas` | Ativa todos os conectores diretos habilitados |
-| `config/selecao.yaml` | Define quais arquivos de consulta serão lidos |
+| `config/fontes.yaml` — `habilitada` | Indica se o conector está disponível para uso |
+| `config/selecao.yaml` — `execucao.fontes.fontes_selecionadas` | Define quais fontes entram nesta execução |
+| `config/selecao.yaml` — `usar_todas_as_fontes_automaticas_habilitadas` | Ativa todos os conectores diretos habilitados |
+| `config/selecao.yaml` — `execucao.consultas` | Define quais arquivos de consulta serão lidos |
+| `config/implantacao_databricks.yaml` | Define quais arquivos do pacote serão aplicados/sincronizados no Workspace |
 
 Scopus, Web of Science, SciELO, BDTD, RCAAP e Catálogo CAPES ainda não possuem conectores de busca direta homologados neste projeto. Faça a pesquisa nas interfaces oficiais, exporte RIS/CSV e importe os arquivos no Megazord. Selecionar uma fonte no YAML não cria um conector automaticamente.
 
@@ -247,25 +245,25 @@ pip install -e ".[dev]"
 Validar consultas, fontes e configuração de implantação:
 
 ~~~bash
-megazord validar --selecao config/selecao.yaml --implantacao-config config/implantacao_databricks.yaml
+megazord validar --selecao config/selecao.yaml
 ~~~
 
 Executar todas as consultas da pasta, utilizando OpenAlex e ERIC:
 
 ~~~bash
-megazord buscar --selecao config/selecao.yaml --implantacao-config config/implantacao_databricks.yaml --pasta-consultas config/consultas --todos-consultas-da-pasta --fontes openalex,eric --limite 20
+megazord buscar --selecao config/selecao.yaml --pasta-consultas config/consultas --todos-consultas-da-pasta --fontes openalex,eric --limite 20
 ~~~
 
 Executar apenas dois arquivos e somente no ERIC:
 
 ~~~bash
-megazord buscar --selecao config/selecao.yaml --implantacao-config config/implantacao_databricks.yaml --pasta-consultas config/consultas --arquivos-consulta 01_tar_e_aprendizagem.yaml,04_letramento_em_ia.yaml --fontes eric --limite 20
+megazord buscar --selecao config/selecao.yaml --pasta-consultas config/consultas --arquivos-consulta 01_tar_e_aprendizagem.yaml,04_letramento_em_ia.yaml --fontes eric --limite 20
 ~~~
 
 Executar todas as fontes automáticas habilitadas:
 
 ~~~bash
-megazord buscar --selecao config/selecao.yaml --implantacao-config config/implantacao_databricks.yaml --todas-fontes-automaticas --limite 20
+megazord buscar --selecao config/selecao.yaml --todas-fontes-automaticas --limite 20
 ~~~
 
 Os parâmetros da linha de comando sobrescrevem a seleção do YAML apenas para aquela execução. A configuração efetiva, os arquivos lidos e as fontes acionadas devem permanecer registrados no diário.
@@ -320,7 +318,7 @@ O arquivo `config/implantacao_databricks.yaml` possui sinalizadores para control
 | `implantacao.criar_job_automaticamente` | Cria fluxo agendado | false |
 | `implantacao.executar_buscas_apos_implantar` | Dispara buscas após a implantação | false |
 | `implantacao.criar_catalogo_ou_esquema` | Cria recursos do Unity Catalog | false |
-| `buscas.fontes_selecionadas` | Fontes automáticas escolhidas | OpenAlex e ERIC |
+| `execucao.fontes.fontes_selecionadas` | Fontes automáticas escolhidas | OpenAlex e ERIC |
 | `buscas.limite_por_consulta_e_fonte` | Limite da execução-piloto | 20 |
 
 Os sinalizadores são instruções de configuração para a pessoa operadora ou para o Genie Code; não são uma autorização técnica automática nem substituem permissões do Workspace.
