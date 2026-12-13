@@ -50,41 +50,42 @@ Não confunda a aplicação/sincronização do código com a seleção das consu
 ## Validar a configuração
 
 ~~~bash
-megazord validar --selecao config/selecao.yaml --implantacao-config config/implantacao_databricks.yaml
+megazord validar --selecao config/selecao.yaml
 ~~~
 
 ## Executar todos os arquivos de uma pasta
 
 ~~~bash
-megazord buscar --selecao config/selecao.yaml --implantacao-config config/implantacao_databricks.yaml --pasta-consultas config/consultas --todos-consultas-da-pasta --fontes openalex,eric --limite 20
+megazord buscar --selecao config/selecao.yaml --pasta-consultas config/consultas --todos-consultas-da-pasta --fontes openalex,eric --limite 20
 ~~~
 
 ## Executar arquivos específicos
 
 ~~~bash
-megazord buscar --selecao config/selecao.yaml --implantacao-config config/implantacao_databricks.yaml --pasta-consultas config/consultas --arquivos-consulta 01_tar_e_aprendizagem.yaml,04_letramento_em_ia.yaml --fontes eric --limite 20
+megazord buscar --selecao config/selecao.yaml --pasta-consultas config/consultas --arquivos-consulta 01_tar_e_aprendizagem.yaml,04_letramento_em_ia.yaml --fontes eric --limite 20
 ~~~
 
 ## Selecionar fontes bibliográficas
 
-A seleção por padrão fica em `config/implantacao_databricks.yaml`:
+A seleção por padrão fica em `config/selecao.yaml`:
 
 ~~~yaml
-buscas:
-  usar_todas_as_fontes_automaticas_habilitadas: false
-  fontes_selecionadas:
-    - "openalex"
-    - "eric"
-  limite_por_consulta_e_fonte: 20
+execucao:
+  fontes:
+    usar_todas_as_fontes_automaticas_habilitadas: false
+    fontes_selecionadas:
+      - "openalex"
+      - "eric"
+  limite_por_consulta_fonte: 20
 ~~~
 
-Para utilizar todas as fontes com conector automático habilitadas em `config/fontes.yaml`, altere `usar_todas_as_fontes_automaticas_habilitadas` para `true`, ou execute:
+Para utilizar todas as fontes com conector automático habilitadas em `config/fontes.yaml`, altere `execucao.fontes.usar_todas_as_fontes_automaticas_habilitadas` para `true`, ou execute:
 
 ~~~bash
 megazord buscar --todas-fontes-automaticas --limite 20
 ~~~
 
-Os parâmetros `--fontes` e `--todas-fontes-automaticas` substituem a seleção do arquivo de implantação somente naquela execução.
+Os parâmetros `--fontes` e `--todas-fontes-automaticas` substituem a seleção em `selecao.yaml` somente naquela execução.
 
 ## Importar exportações de outras bases
 
