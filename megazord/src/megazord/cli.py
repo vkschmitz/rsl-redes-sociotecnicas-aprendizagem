@@ -117,7 +117,6 @@ def main():
             incluir_subpastas=opcoes["incluir_subpastas"],
             fontes_selecionadas=opcoes["fontes_selecionadas"],
             todas_fontes_habilitadas=opcoes["todas_fontes_habilitadas"],
-            caminho_implantacao=opcoes["caminho_implantacao"],
         )
         print(json.dumps(resumo, ensure_ascii=False, indent=2, default=str))
         return
