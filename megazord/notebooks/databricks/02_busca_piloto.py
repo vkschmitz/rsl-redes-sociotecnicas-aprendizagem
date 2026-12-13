@@ -59,7 +59,6 @@ resultado = executar_buscas(
     pasta_saida="/tmp/megazord_piloto",
     limite=20,
     caminho_selecao=CAMINHO_SELECAO,
-    caminho_implantacao=CAMINHO_IMPLANTACAO,
 )
 
 print(resultado)
